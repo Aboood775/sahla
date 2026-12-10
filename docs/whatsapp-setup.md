@@ -29,7 +29,7 @@ uv run --directory backend python -c "from cryptography.fernet import Fernet; pr
 3. Open **WhatsApp → API Setup**. Meta gives you a free test number. From this page you need:
    - **Phone number ID**
    - **WhatsApp Business Account ID**
-   - **Temporary access token**. It expires after 24 hours. For a permanent one, create a *System user* in Business Settings with `whatsapp_business_messaging` permission.
+   - **Temporary access token**. It expires after 24 hours. For a permanent one, see *Permanent access token* below.
 4. In the **To** field, add your own phone number as a test recipient and confirm it with the code Meta sends you.
 
 ## 3. App secret
@@ -67,6 +67,12 @@ Send a WhatsApp message from your phone to the test number, for example «بكا
 1. Meta → `POST /webhooks/whatsapp`. The signature is checked, the message is queued, and Meta gets 200 right away.
 2. The worker picks it up: routes it by `phone_number_id`, drops duplicates (Meta retries), rate-limits per customer, marks it read with a typing indicator, and runs the agent.
 3. The reply is sent back. Orders and bookings waiting for confirmation come with **Confirm / Change** buttons.
+
+## Permanent access token
+1. **Business settings → Users → System users → Add** (role *Employee* is enough).
+2. **Assign assets** to it: the Meta app (*Develop app*), the **WhatsApp account** (*Everything*) and the **Messaging account** (*Everything*, under *Accounts → Messaging accounts → Assign people*). Without the Messaging account, sending fails with `(#10) Viewer cannot access the provided Paid Message Account`.
+3. **Generate token** for the system user: pick the app, expiry **Never**, and the permissions `whatsapp_business_messaging` + `whatsapp_business_management`.
+4. Paste it in **Settings → WhatsApp connection → Change details** and connect again.
 
 ## Rules Sahla follows
 - **Human mode:** when a conversation is handed off, or taken over from the Inbox, customer messages are stored but the bot stays silent.
