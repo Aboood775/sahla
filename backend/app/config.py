@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
 
     # Queue
-    redis_url: str = "redis://localhost:6379/0"
+    redis_url: str = "redis://127.0.0.1:6379/0"
 
     # Embeddings: "gemini"/"openai" use OpenAI-compatible APIs; "fake" is offline (tests/dev)
     embeddings_provider: Literal["gemini", "openai", "fake"] = "gemini"

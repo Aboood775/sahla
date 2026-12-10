@@ -26,10 +26,20 @@ class SearchHit:
     sources: list[str] = field(default_factory=list)
 
 
+def _article_variants(token: str) -> list[str]:
+    """Arabic definite article: 'الكشري' should match 'كشري' and vice versa."""
+    if token.startswith("ال") and len(token) > 4:
+        return [token, token[2:]]
+    if token.isalpha() and not token.isascii() and len(token) > 2:
+        return [token, "ال" + token]
+    return [token]
+
+
 def keyword_query(query: str) -> str | None:
     """OR of normalized tokens: short customer questions rarely contain every word of the answer."""
-    tokens = list(dict.fromkeys(tokenize(query)))[:16]
-    return " | ".join(tokens) if tokens else None
+    tokens = list(dict.fromkeys(tokenize(query)))[:12]
+    terms = list(dict.fromkeys(v for t in tokens for v in _article_variants(t)))
+    return " | ".join(terms) if terms else None
 
 
 async def _vector_candidates(

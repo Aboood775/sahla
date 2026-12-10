@@ -45,7 +45,12 @@ class OpenAICompatibleEmbeddings:
             response = await self._client.embeddings.create(
                 model=self.model, input=batch, dimensions=EMBEDDING_DIM
             )
-            ordered = sorted(response.data, key=lambda d: d.index)
+            # Gemini's compat API leaves `index` unset (returns input order); OpenAI sets it.
+            data = response.data
+            if len(data) != len(batch):
+                raise RuntimeError(f"embeddings: expected {len(batch)} vectors, got {len(data)}")
+            has_index = all(d.index is not None for d in data)
+            ordered = sorted(data, key=lambda d: d.index) if has_index else data
             vectors.extend(_unit(list(d.embedding)) for d in ordered)
         return vectors
 

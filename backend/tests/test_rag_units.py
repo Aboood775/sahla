@@ -22,7 +22,8 @@ def test_tokenize_drops_stopwords() -> None:
 
 
 def test_keyword_query_is_or_of_unique_tokens() -> None:
-    assert keyword_query("كشري كشري كبير") == "كشري | كبير"
+    assert keyword_query("كشري كشري كبير") == "كشري | الكشري | كبير | الكبير"
+    assert keyword_query("الكشري pizza") == "الكشري | كشري | pizza"
     assert keyword_query("في من هو") is None
 
 
