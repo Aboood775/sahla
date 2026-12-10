@@ -4,7 +4,7 @@ import json
 import uuid
 from collections.abc import AsyncIterator, Iterator
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 import pytest
@@ -385,8 +385,13 @@ async def test_client_payloads() -> None:
 
 
 class FakeInfoClient:
+    subscribed: ClassVar[list[str]] = []
+
     def __init__(self, ok: bool) -> None:
         self.ok = ok
+
+    async def subscribe_app(self, waba_id: str) -> None:
+        FakeInfoClient.subscribed.append(waba_id)
 
     async def phone_info(self) -> dict[str, Any]:
         from app.whatsapp.client import WhatsAppError
@@ -427,6 +432,8 @@ async def test_connect_whatsapp_account(
         r = await c.put("/whatsapp/account", json=body, headers=headers)
         assert r.status_code == 200, r.text
         assert r.json()["verified"] is True and r.json()["verified_name"] == "مطعم أبو علي"
+        # Connecting also subscribes our app to the account's webhooks.
+        assert FakeInfoClient.subscribed[-1] == "7770001"
         stored = await db_session.scalar(
             select(WhatsAppAccount).where(WhatsAppAccount.phone_number_id == "5550001")
         )

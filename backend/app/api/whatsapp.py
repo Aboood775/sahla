@@ -23,6 +23,23 @@ SettingsDep = Annotated[Settings, Depends(get_settings)]
 class PhoneInfoClient(Protocol):
     async def phone_info(self) -> dict[str, Any]: ...
 
+    async def subscribe_app(self, waba_id: str) -> None: ...
+
+
+async def _check(client: PhoneInfoClient, waba_id: str) -> str | None:
+    """Verify the token, then make sure Meta sends this account's messages to us.
+
+    Returns the verified business name. Raises WhatsAppError if the token is rejected.
+    A failed webhook subscription is logged but does not fail the connection.
+    """
+    info = await client.phone_info()
+    try:
+        await client.subscribe_app(waba_id)
+    except WhatsAppError as exc:
+        log.warning("whatsapp: webhook subscription failed (%s)", exc.status)
+    name = info.get("verified_name")
+    return str(name) if name else None
+
 
 ClientFactory = Callable[[str, str], PhoneInfoClient]
 
@@ -86,9 +103,9 @@ async def connect(
 
     verified_name = None
     try:
-        info = await factory(payload.phone_number_id, payload.access_token).phone_info()
+        client = factory(payload.phone_number_id, payload.access_token)
+        verified_name = await _check(client, payload.waba_id)
         account.verified = True
-        verified_name = info.get("verified_name")
     except WhatsAppError as exc:
         log.info("whatsapp: verification failed (%s)", exc.status)
     try:
@@ -114,9 +131,8 @@ async def verify(
     verified_name = None
     try:
         token = decrypt(account.access_token_encrypted)
-        info = await factory(account.phone_number_id, token).phone_info()
+        verified_name = await _check(factory(account.phone_number_id, token), account.waba_id)
         account.verified = True
-        verified_name = info.get("verified_name")
     except (WhatsAppError, CryptoError):
         account.verified = False
     await session.commit()

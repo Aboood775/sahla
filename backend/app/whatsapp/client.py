@@ -117,6 +117,19 @@ class WhatsAppClient:
         except WhatsAppError as exc:  # cosmetic: never fail processing over it
             log.warning("whatsapp: mark_read failed (%s)", exc.status)
 
+    async def subscribe_app(self, waba_id: str) -> None:
+        """Subscribe our Meta app to the WhatsApp Business Account's webhooks.
+
+        Without this, Meta never delivers incoming messages for the account to our webhook,
+        even when the app's webhook URL is configured and verified.
+        """
+        async with httpx.AsyncClient(timeout=20, transport=self._transport) as client:
+            response = await client.post(
+                f"{self._graph}/{waba_id}/subscribed_apps", headers=self._headers
+            )
+        if response.status_code >= 400:
+            raise WhatsAppError(response.status_code, response.text[:300])
+
     async def phone_info(self) -> dict[str, Any]:
         """Used to verify a connection: returns display number and verified name."""
         url = self._url.rsplit("/messages", 1)[0]
