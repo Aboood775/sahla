@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Sahla — AI WhatsApp assistant for your business",
+    "description": "Smart automatic replies on WhatsApp: answers customers, takes orders, and books appointments."
+  },
+  "common": {
+    "appName": "Sahla",
+    "loading": "Loading…",
+    "switchLanguage": "العربية",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again in a moment.",
+    "retry": "Try again",
+    "notFoundTitle": "Page not found",
+    "backHome": "Back to home"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "loginSubtitle": "Access your business dashboard",
+    "signupTitle": "Create account",
+    "signupSubtitle": "Launch your WhatsApp assistant in minutes",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "loginButton": "Log in",
+    "signupButton": "Create account",
+    "submitting": "One moment…",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "goSignup": "Sign up",
+    "goLogin": "Log in",
+    "checkEmail": "We sent you a confirmation email. Open it to activate your account.",
+    "logout": "Log out",
+    "errors": {
+      "invalid": "Enter a valid email and a password of at least 8 characters.",
+      "invalidCredentials": "Wrong email or password.",
+      "emailNotConfirmed": "Please confirm your email first. Check your inbox.",
+      "userExists": "This email is already registered. Try logging in.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "signedInAs": "Signed in as",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Next we'll add your business profile, menu, and WhatsApp connection."
+  }
+}
