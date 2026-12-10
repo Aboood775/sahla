@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     app_env: Literal["local", "test", "staging", "production"] = "local"
     log_level: str = "INFO"
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
+    # Also allow origins matching this regex (e.g. Vercel preview URLs).
+    cors_origin_regex: str | None = None
 
     # Database (Supabase Postgres + pgvector)
     database_url: str = ""
