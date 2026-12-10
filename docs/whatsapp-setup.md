@@ -2,7 +2,9 @@
 
 Sahla talks to WhatsApp **only through Meta's official WhatsApp Cloud API**. Unofficial libraries get numbers banned.
 
-This guide connects Meta's free **test number** to your local Sahla, so you can chat with your bot from your own phone.
+This guide connects Meta's free **test number** to Sahla, so you can chat with your bot from your own phone.
+
+> **Using the deployed app (Vercel)?** Skip the tunnel (step 4). The callback URL is `https://sahla-api.vercel.app/webhooks/whatsapp`, and `WHATSAPP_APP_SECRET` / `WHATSAPP_VERIFY_TOKEN` go in the `sahla-api` project's environment variables (redeploy after changing them).
 
 ## 0. What you need
 - A Facebook account, and a **Meta for Developers** account (free): <https://developers.facebook.com>
@@ -51,10 +53,14 @@ Click **Verify and save**. Meta calls `GET /webhooks/whatsapp`, and Sahla answer
 
 Then under **Webhook fields**, subscribe to **messages**.
 
+**Publish the app.** Meta does not deliver real messages to an unpublished app, even from your own test phone. Publishing is free but needs a **Privacy policy URL** in **App settings → Basic**. Sahla has one at `/ar/privacy`. Then use **Publish**. With the test number, the bot still only talks to the recipients you added.
+
 ## 6. Connect the number in the dashboard
 Open **Settings → WhatsApp connection** and enter the display number, Phone number ID, WABA ID and access token, then click **Connect number**.
 
 Sahla stores the token encrypted and checks it with Meta. The badge turns to **Connected** when Meta accepts it.
+
+Connecting also **subscribes the Sahla app to the WhatsApp Business Account** (`POST /{waba_id}/subscribed_apps`). Without that subscription Meta sends the account's messages to no app at all.
 
 ## 7. Test
 Send a WhatsApp message from your phone to the test number, for example «بكام الكشري الكبير؟». Behind the scenes:
@@ -73,5 +79,5 @@ Send a WhatsApp message from your phone to the test number, for example «بكا
 |---|---|
 | "Verify and save" fails | Is the tunnel running? Does the URL end in `/webhooks/whatsapp`? Does the verify token match? |
 | Webhook returns 401 | `WHATSAPP_APP_SECRET` is wrong, or the backend wasn't restarted after changing it. |
-| Nothing happens after a message | Is the worker running? Is Redis running? Is the number connected in Settings? Are you added as a test recipient? |
+| Nothing happens after a message | Is the app **published**? Was the number connected (or re-verified) in Settings, so the account is subscribed to the app? Locally: are the worker and Redis running? Are you added as a test recipient? |
 | Status shows "Saved but not verified" | The token expired (temporary tokens last 24h) or the Phone number ID is wrong. |
