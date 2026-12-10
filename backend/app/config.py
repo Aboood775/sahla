@@ -49,6 +49,16 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openai_api_key: str = ""
 
+    # Chat LLM (tool calling). Model empty = provider default.
+    llm_provider: Literal["gemini", "openai"] = "gemini"
+    llm_model: str = ""
+    llm_fallback_model: str = "gemini-3.5-flash-lite"  # used on rate limits; empty disables
+
+    # Agent
+    agent_history_messages: int = 12  # recent messages sent verbatim
+    agent_summary_trigger: int = 20  # summarize older messages once history exceeds this
+    agent_max_steps: int = 6  # LLM calls per customer message (tool loops)
+
     # RAG
     chunk_size_chars: int = 900
     chunk_overlap_chars: int = 150

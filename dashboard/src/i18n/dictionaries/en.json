@@ -44,5 +44,34 @@
     "signedInAs": "Signed in as",
     "emptyTitle": "Nothing here yet",
     "emptyBody": "Next we'll add your business profile, menu, and WhatsApp connection."
+  },
+  "nav": {
+    "dashboard": "Home",
+    "playground": "Playground"
+  },
+  "playground": {
+    "title": "Playground",
+    "subtitle": "Chat with your business's bot as if you were a WhatsApp customer, and inspect the tools it used.",
+    "loading": "Loading…",
+    "placeholder": "Type a message as a customer…",
+    "send": "Send",
+    "typing": "typing…",
+    "reset": "New chat",
+    "empty": "Start the conversation, or try one of these:",
+    "suggestions": [
+      "How much is a large koshari?",
+      "Where do you deliver?",
+      "I want to order 2 large koshari",
+      "I'd like to book a cleaning"
+    ],
+    "statusBot": "Bot is replying",
+    "statusHuman": "Handed off to a human",
+    "humanNote": "This chat was handed off to a human, so the bot won't reply. Press “New chat” to start over.",
+    "toolsUsed": "Used {n} tool(s)",
+    "tokens": "tokens",
+    "noBusinessTitle": "No business data yet",
+    "noBusinessBody": "Add your business details first (or load the demo restaurant), then come back to try the bot.",
+    "errorBackend": "The server isn't reachable. Make sure the backend is running on localhost:8000.",
+    "errorGeneric": "Something went wrong. Please try again."
   }
 }

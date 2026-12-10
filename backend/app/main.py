@@ -9,7 +9,7 @@ from arq.connections import RedisSettings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import businesses, catalog, health, knowledge, slots
+from app.api import businesses, catalog, health, knowledge, playground, slots
 from app.config import get_settings
 from app.workers.queue import ArqQueue
 
@@ -42,7 +42,7 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for module in (health, businesses, catalog, slots, knowledge):
+    for module in (health, businesses, catalog, slots, knowledge, playground):
         app.include_router(module.router)
     return app
 

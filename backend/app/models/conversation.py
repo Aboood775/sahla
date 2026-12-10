@@ -36,6 +36,9 @@ class Conversation(TenantModel):
         server_default=ConversationStatus.bot.value,
     )
     last_message_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Rolling summary of messages older than the verbatim history window.
+    summary: Mapped[str | None] = mapped_column(Text)
+    summary_upto: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class MessageDirection(StrEnum):
