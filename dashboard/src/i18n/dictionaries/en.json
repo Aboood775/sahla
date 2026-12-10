@@ -112,7 +112,8 @@
     "soon": "Soon",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "workspace": "Dashboard"
+    "workspace": "Dashboard",
+    "analytics": "Analytics"
   },
   "playground": {
     "title": "Playground",
@@ -173,6 +174,50 @@
       "guide": "Step-by-step guide: docs/whatsapp-setup.md",
       "errorInUse": "This number is connected to another business.",
       "error": "Something went wrong. Please try again."
+    },
+    "bot": {
+      "title": "Bot",
+      "body": "Business name, dialect, tone and opening hours the bot relies on.",
+      "name": "Business name",
+      "type": "Business type",
+      "dialect": "Bot dialect",
+      "tone": "Tone",
+      "tonePlaceholder": "friendly and brief",
+      "timezone": "Time zone",
+      "hours": "Opening hours",
+      "closed": "Closed",
+      "from": "From",
+      "to": "To",
+      "keywords": "Handoff keywords",
+      "keywordsHint": "If a customer writes any of these, the chat goes straight to a human. Separate with commas.",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Saved ✅",
+      "error": "Couldn't save. Check the hours (closing must be after opening).",
+      "days": {
+        "sat": "Saturday",
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday"
+      },
+      "types": {
+        "restaurant": "Restaurant",
+        "clinic": "Clinic",
+        "shop": "Shop",
+        "other": "Other"
+      },
+      "dialects": {
+        "eg": "Egyptian",
+        "sa": "Saudi",
+        "en": "English"
+      },
+      "timezones": {
+        "Africa/Cairo": "Cairo",
+        "Asia/Riyadh": "Riyadh"
+      }
     }
   },
   "inbox": {
@@ -263,5 +308,36 @@
     "updated": "Appointment updated",
     "error": "Couldn't load bookings.",
     "testCustomer": "Test customer"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "What your bot does with your customers.",
+    "range": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "90": "Last 90 days"
+    },
+    "kpis": {
+      "messages": "messages",
+      "conversations": "conversations",
+      "resolution": "resolved without a human",
+      "handoff": "handed to a human",
+      "orders": "orders",
+      "revenue": "order value",
+      "bookings": "bookings",
+      "cost": "estimated AI cost"
+    },
+    "chartTitle": "Messages per day",
+    "chartIn": "from customers",
+    "chartOut": "replies",
+    "tableView": "View as table",
+    "day": "Day",
+    "total": "Total",
+    "questionsTitle": "Most asked questions",
+    "questionsEmpty": "Not enough questions yet.",
+    "times": "times",
+    "tokens": "tokens",
+    "empty": "No activity in this period yet.",
+    "error": "Couldn't load analytics."
   }
 }

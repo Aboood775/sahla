@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BarChart3,
   BookOpen,
   Bot,
   CalendarDays,
@@ -35,6 +36,7 @@ const ITEMS: Item[] = [
   { key: "conversations", href: "inbox", icon: MessagesSquare },
   { key: "orders", href: "orders", icon: ShoppingBag },
   { key: "bookings", href: "bookings", icon: CalendarDays },
+  { key: "analytics", href: "analytics", icon: BarChart3 },
   { key: "catalog", icon: UtensilsCrossed },
   { key: "knowledge", icon: BookOpen },
   { key: "settings", href: "settings", icon: Settings },

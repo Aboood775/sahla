@@ -63,6 +63,9 @@ class Settings(BaseSettings):
     llm_provider: Literal["gemini", "openai"] = "gemini"
     llm_model: str = ""
     llm_fallback_model: str = "gemini-3.5-flash-lite"  # used on rate limits; empty disables
+    # USD per 1M tokens, for the analytics cost estimate only (set to your model's pricing).
+    llm_price_in_per_million: float = 0.30
+    llm_price_out_per_million: float = 2.50
 
     # Agent
     agent_history_messages: int = 12  # recent messages sent verbatim

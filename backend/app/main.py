@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import (
+    analytics,
     businesses,
     catalog,
     health,
@@ -60,6 +61,7 @@ def create_app() -> FastAPI:
         knowledge,
         playground,
         inbox,
+        analytics,
         whatsapp,
         whatsapp_webhook,
     ):
