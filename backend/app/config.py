@@ -43,8 +43,9 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
 
     # Queue: "arq" = Redis + separate worker (scalable); "inline" = jobs run inside the API
-    # process (single free instance, no Redis needed).
-    queue_backend: Literal["arq", "inline"] = "arq"
+    # process (single always-on instance, no Redis); "background" = jobs run after the
+    # response within the same request (serverless, e.g. Vercel).
+    queue_backend: Literal["arq", "inline", "background"] = "arq"
     redis_url: str = "redis://127.0.0.1:6379/0"
 
     # Embeddings: "gemini"/"openai" use OpenAI-compatible APIs; "fake" is offline (tests/dev)

@@ -1,9 +1,10 @@
-# Free hosting sleeps after ~15 idle minutes; a ping every 10 minutes keeps the bot awake.
-# Set the repository variable BACKEND_URL (Settings → Secrets and variables → Actions → Variables).
+# Free Supabase projects pause after a week without activity. A deep health check every
+# 6 hours touches the database through the API. Set the repository variable BACKEND_URL
+# (Settings → Secrets and variables → Actions → Variables).
 name: keep-alive
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 permissions: {}
 jobs:
@@ -11,5 +12,5 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ vars.BACKEND_URL != '' }}
     steps:
-      - name: Ping /health
-        run: curl --fail --silent --show-error --max-time 90 --retry 2 "${{ vars.BACKEND_URL }}/health"
+      - name: Ping /health?deep=1
+        run: curl --fail --silent --show-error --max-time 90 --retry 2 "${{ vars.BACKEND_URL }}/health?deep=1"

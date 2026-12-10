@@ -1,50 +1,53 @@
 # Free deployment (no credit card)
 
-Everything below uses free plans. If any service asks for a credit card, **stop**: that service isn't free for this setup.
+Everything runs on free plans that need **no credit card**:
 
-| Part | Where | Free plan notes |
+| Part | Where | Notes |
 |---|---|---|
-| Dashboard + landing (Next.js) | **Vercel** Hobby | Free for personal/non-commercial projects |
-| Backend API + background jobs | **Render** free web service | 750 h/month; sleeps after ~15 min idle (see keep-alive below) |
-| Database, Auth, Storage, Realtime | **Supabase** free | Already set up; pauses after a week with no activity (the keep-alive ping counts as activity) |
-| LLM + embeddings | **Gemini API** free tier | Rate-limited; Sahla falls back to a lighter model automatically |
-| Uptime | **GitHub Actions** | Free for public repos; pings `/health` every 10 minutes |
+| Dashboard + landing (Next.js) | **Vercel** Hobby, project `sahla` (root `dashboard`) | Hobby is for personal/non-commercial use. Upgrade before selling. |
+| Backend API (FastAPI) | **Vercel** Hobby, project `sahla-api` (root `backend`) | Serverless Python on Fluid compute; `QUEUE_BACKEND=background` |
+| Database, Auth, Storage, Realtime | **Supabase** free | Pauses after a week idle; the keep-alive workflow prevents that |
+| LLM + embeddings | **Gemini API** free tier | Rate-limited; automatic fallback model |
 
-No Redis is needed in production: `QUEUE_BACKEND=inline` runs the background jobs inside the single API process.
+> Render's free plan now asks for card verification, so we don't use it. `render.yaml` stays in the repo for anyone who adds a card. Its `inline` queue mode also works on any always-on container host.
 
-## 1. Backend on Render
-1. Sign in at <https://render.com> with GitHub.
-2. **New → Blueprint**, pick this repository. Render reads [`render.yaml`](../render.yaml).
-3. Fill in the secret values it asks for (same as your local `.env`):
-   `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `FERNET_KEY`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` (leave empty until you connect Meta), and `CORS_ORIGINS` (set it after step 2, e.g. `["https://sahla.vercel.app"]`).
-4. Deploy. When it's live, open `https://<your-service>.onrender.com/health`. It should return `{"status":"ok"}`.
+## How background work runs on serverless
+With `QUEUE_BACKEND=background`, the WhatsApp webhook and file uploads return right away. The job (agent reply, document ingestion) runs right after the response, inside the same function invocation (Starlette background tasks). `backend/vercel.json` gives it up to 60 seconds.
 
-Migrations run automatically on every start (`alembic upgrade head`).
+Duplicate webhook deliveries are dropped by the database (unique `wa_message_id`).
 
-## 2. Dashboard on Vercel
-1. Sign in at <https://vercel.com> with GitHub, then **Add New → Project** and import this repository.
-2. **Root Directory:** `dashboard`. The framework preset is detected automatically.
-3. Environment variables:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-   - `NEXT_PUBLIC_API_URL`: your Render URL
-4. Deploy, then copy the URL (for example `https://sahla.vercel.app`) into Render's `CORS_ORIGINS`.
+## 1. Connect Vercel to GitHub
+Install the Vercel GitHub app on the `sahla` repository: <https://github.com/apps/vercel/installations/new>
 
-## 3. Supabase Auth URLs
+## 2. Backend project (`sahla-api`)
+- Import the repo and set **Root Directory** to `backend`. Vercel detects FastAPI (`app/main.py`).
+- Environment variables: paste `.env.render`-style content in **Settings → Environment Variables → Import .env**:
+  - `APP_ENV=production`, `QUEUE_BACKEND=background`, `STORAGE_BACKEND=supabase`, `EMBEDDINGS_PROVIDER=gemini`, `LLM_PROVIDER=gemini`
+  - `CORS_ORIGIN_REGEX=^https://sahla[a-z0-9-]*\.vercel\.app$`
+  - `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `FERNET_KEY`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`
+- Migrations are **not** run on deploy. Run them from your machine when the schema changes:
+  ```bash
+  cd backend && uv run alembic upgrade head
+  ```
+
+## 3. Dashboard project (`sahla`)
+- Root Directory: `dashboard`.
+- Environment variables:
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+  - `NEXT_PUBLIC_API_URL` = the backend URL (e.g. `https://sahla-api.vercel.app`)
+
+## 4. Supabase Auth URLs
 In Supabase, go to **Authentication → URL Configuration**:
-- **Site URL:** your Vercel URL
-- **Redirect URLs:** add `https://<your-vercel-domain>/auth/callback`
+- **Site URL:** the dashboard URL
+- **Redirect URLs:** add `https://<dashboard-domain>/auth/callback`
 
-Without this, confirmation emails link to `localhost`.
+## 5. Keep-alive
+Add the repository variable `BACKEND_URL` (the backend URL). The `keep-alive` workflow pings `/health?deep=1` every 6 hours.
 
-## 4. Keep the backend awake
-In GitHub, go to **Settings → Secrets and variables → Actions → Variables** and add `BACKEND_URL` = your Render URL. The `keep-alive` workflow pings it every 10 minutes.
-
-Even if it sleeps, Meta retries webhook deliveries, so messages are delayed, not lost.
-
-## 5. WhatsApp
-Follow [whatsapp-setup.md](whatsapp-setup.md), using the Render URL as the callback (`https://<render-url>/webhooks/whatsapp`). No tunnel is needed.
+## 6. WhatsApp
+Follow [whatsapp-setup.md](whatsapp-setup.md) with the callback `https://<backend-domain>/webhooks/whatsapp`. No tunnel is needed.
 
 ## Before going live
-- Rotate the Supabase **secret key** (Settings → API Keys → New secret key; delete the old one) and update it on Render.
+- Rotate the Supabase **secret key** and update it in Vercel.
 - Turn on **leaked password protection** in Supabase Auth if your plan allows it.

@@ -133,7 +133,7 @@ By category: bookings 5/5 · delivery 5/5 · out-of-scope 3/3 · English 3/3 · 
 backend/    FastAPI app (api, agent, rag, llm, whatsapp, workers, models), Alembic, tests, eval
 dashboard/  Next.js App Router dashboard + landing page (ar/en, RTL)
 docs/       whatsapp-setup.md, deploy.md
-render.yaml one-click free backend deploy (Render Blueprint)
+backend/vercel.json  serverless backend config (Vercel)
 ```
 
 ## Run it locally
@@ -171,7 +171,7 @@ cd backend && uv run ruff check . && uv run mypy && uv run pytest
 cd dashboard && npm run lint && npx tsc --noEmit
 ```
 
-Deploying for free (Render + Vercel + Supabase, no credit card) is covered in [docs/deploy.md](docs/deploy.md). Connecting a real WhatsApp number is covered in [docs/whatsapp-setup.md](docs/whatsapp-setup.md).
+Deploying for free (Vercel + Supabase, no credit card) is covered in [docs/deploy.md](docs/deploy.md). Connecting a real WhatsApp number is covered in [docs/whatsapp-setup.md](docs/whatsapp-setup.md).
 
 ## Security notes
 

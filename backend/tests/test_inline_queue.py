@@ -28,3 +28,21 @@ async def test_memory_rate_limiter() -> None:
     limiter = MemoryRateLimiter(limit=2, window_seconds=60)
     assert [await limiter.allow("a") for _ in range(3)] == [True, True, False]
     assert await limiter.allow("b")
+
+
+async def test_background_queue_schedules_on_request_tasks(monkeypatch: Any) -> None:
+    from fastapi import BackgroundTasks
+
+    from app.workers import queue as queue_module
+
+    ran: list[Any] = []
+
+    async def job(ctx: dict[str, Any], value: int) -> None:
+        ran.append((ctx["k"], value))
+
+    monkeypatch.setattr(queue_module, "_job_context", lambda: ({"k": "ctx"}, {"job": job}))
+    tasks = BackgroundTasks()
+    await queue_module.BackgroundQueue(tasks).enqueue("job", 7, job_id="x")
+    assert ran == []  # nothing runs until the response is sent
+    await tasks()
+    assert ran == [("ctx", 7)]

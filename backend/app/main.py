@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
         inline = InlineQueue(build_context({}, redis=None), JOBS)
         app.state.queue = inline
-    elif settings.app_env != "test":
+    elif settings.app_env != "test" and settings.queue_backend == "arq":
         try:
             pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
             app.state.queue = ArqQueue(pool)
