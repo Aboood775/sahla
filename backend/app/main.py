@@ -22,6 +22,7 @@ from app.api import (
 )
 from app.config import get_settings
 from app.webhooks import whatsapp as whatsapp_webhook
+from app.workers.inline import InlineQueue
 from app.workers.queue import ArqQueue
 
 log = logging.getLogger(__name__)
@@ -31,7 +32,13 @@ log = logging.getLogger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     pool = None
-    if settings.app_env != "test":
+    inline: InlineQueue | None = None
+    if settings.app_env != "test" and settings.queue_backend == "inline":
+        from app.workers.main import JOBS, build_context
+
+        inline = InlineQueue(build_context({}, redis=None), JOBS)
+        app.state.queue = inline
+    elif settings.app_env != "test":
         try:
             pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
             app.state.queue = ArqQueue(pool)
@@ -39,6 +46,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             # The API still serves reads; uploads return 500 until Redis is reachable.
             log.warning("Redis unavailable (%s): background jobs disabled", exc)
     yield
+    if inline is not None:
+        await inline.drain()
     if pool is not None:
         await pool.aclose()
 

@@ -434,5 +434,135 @@
     "testButton": "Search",
     "testEmpty": "Nothing found.",
     "loadError": "Couldn't load files."
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "how": "How it works",
+      "pricing": "Pricing",
+      "login": "Log in",
+      "start": "Start free",
+      "dashboard": "Dashboard"
+    },
+    "hero": {
+      "badge": "For restaurants, clinics and shops in Egypt and Saudi Arabia",
+      "title": "Your WhatsApp answers itself.\nIn your customers' dialect, 24/7.",
+      "body": "Sahla is a smart assistant that knows your menu, prices and hours. It answers customers, takes orders, books appointments, and hands over to you when needed.",
+      "cta": "Start free",
+      "secondary": "See how it works"
+    },
+    "stats": [
+      [
+        "91.7%",
+        "accuracy on conversation tests"
+      ],
+      [
+        "24/7",
+        "answers even when you're closed"
+      ],
+      [
+        "3",
+        "dialects: Egyptian, Saudi, English"
+      ]
+    ],
+    "howTitle": "Up and running in 3 steps",
+    "how": [
+      [
+        "Add your business",
+        "Menu, prices and hours, or upload a PDF/Word file with your FAQs."
+      ],
+      [
+        "Try the bot",
+        "Chat with it as a customer from the dashboard and check its answers first."
+      ],
+      [
+        "Connect WhatsApp",
+        "Through Meta's official WhatsApp API, and the bot starts answering right away."
+      ]
+    ],
+    "featuresTitle": "Everything your business needs on WhatsApp",
+    "features": [
+      [
+        "Speaks their dialect",
+        "Egyptian for Egyptians, Saudi for Saudis, English when they write English."
+      ],
+      [
+        "Takes orders",
+        "Totals from your prices, shows a summary, and only confirms with the customer's OK."
+      ],
+      [
+        "Books appointments",
+        "Finds free slots for your clinic or salon, books and cancels."
+      ],
+      [
+        "Never makes things up",
+        "Every price and fact comes from your data. If it doesn't know, it says so."
+      ],
+      [
+        "You stay in control",
+        "Take over any chat at any moment and reply yourself."
+      ],
+      [
+        "Clear analytics",
+        "Top questions, orders, bookings, and how much the bot handled alone."
+      ]
+    ],
+    "pricingTitle": "Pricing",
+    "pricingNote": "Final pricing coming soon. Trying it is free.",
+    "plans": [
+      [
+        "Trial",
+        "Free",
+        [
+          "One WhatsApp number",
+          "Playground in the dashboard",
+          "100 conversations / month"
+        ]
+      ],
+      [
+        "Basic",
+        "Soon",
+        [
+          "Unlimited conversations",
+          "Orders and bookings",
+          "Analytics"
+        ]
+      ],
+      [
+        "Pro",
+        "Soon",
+        [
+          "Multiple branches",
+          "Multiple staff",
+          "Priority support"
+        ]
+      ]
+    ],
+    "faqTitle": "FAQ",
+    "faq": [
+      [
+        "Can my number get banned?",
+        "No. Sahla only uses Meta's official WhatsApp Cloud API, never unofficial tools."
+      ],
+      [
+        "What if the bot doesn't know?",
+        "It politely says so and offers to hand the chat to a person."
+      ],
+      [
+        "Can I reply myself?",
+        "Of course. Take over any chat from the Inbox; the bot waits until you return it."
+      ]
+    ],
+    "ctaTitle": "Ready to put WhatsApp to work?",
+    "ctaBody": "Create your account and try the bot on a demo restaurant or clinic in a minute.",
+    "footer": "Sahla. The smart WhatsApp assistant for Arabic businesses.",
+    "chat": {
+      "name": "Abu Ali Restaurant",
+      "status": "online",
+      "m1": "2 large koshari and a tea to El Qawmeya please",
+      "m2": "Sure 👌 2 large koshari + tea = 100 EGP, delivery 15 EGP. Shall I confirm?",
+      "m3": "Confirm",
+      "m4": "Confirmed ✅ Your order arrives in about 45 minutes. Enjoy!"
+    }
   }
 }

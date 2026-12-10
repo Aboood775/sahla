@@ -40,7 +40,7 @@ export async function proxy(request: NextRequest) {
   // 1) Every page lives under /ar or /en.
   if (!isLocale(segment)) {
     const url = request.nextUrl.clone();
-    url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "/dashboard" : pathname}`;
+    url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;
     return NextResponse.redirect(url);
   }
 
@@ -48,7 +48,6 @@ export async function proxy(request: NextRequest) {
   const { response, userId } = await updateSession(request);
   const rest = pathname.slice(segment.length + 1) || "/";
 
-  if (rest === "/") return redirectTo(request, `/${segment}/dashboard`, response);
   if (!userId && PROTECTED.some((p) => rest.startsWith(p))) {
     return redirectTo(request, `/${segment}/login`, response);
   }
