@@ -146,5 +146,33 @@
     "online": "متصل الآن",
     "humanNow": "مع موظف",
     "you": "انت (عميل)"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "اربط رقم واتساب مشروعك وظبط البوت.",
+    "whatsapp": {
+      "title": "ربط واتساب",
+      "body": "استخدم رقم واتساب بيزنس رسمي من Meta (WhatsApp Cloud API). بنحفظ مفتاح الوصول متشفّر.",
+      "phoneNumberId": "Phone number ID",
+      "wabaId": "WhatsApp Business Account ID",
+      "displayPhone": "رقم الواتساب",
+      "accessToken": "Access token",
+      "tokenHint": "مش هيظهر تاني بعد الحفظ.",
+      "connect": "ربط الرقم",
+      "connecting": "جاري الربط…",
+      "connected": "متصل",
+      "notVerified": "محفوظ بس مش متأكد",
+      "notVerifiedHint": "Meta رفضت المفتاح أو الرقم. راجع البيانات أو اعمل مفتاح جديد وجرّب تاني.",
+      "verify": "اختبار الاتصال",
+      "disconnect": "فصل الرقم",
+      "disconnectConfirm": "متأكد إنك عايز تفصل الرقم؟ البوت هيوقف يرد على واتساب.",
+      "replace": "تغيير البيانات",
+      "webhookTitle": "إعداد الـ Webhook في Meta",
+      "webhookUrl": "Callback URL",
+      "webhookToken": "Verify token: نفس قيمة WHATSAPP_VERIFY_TOKEN في السيرفر",
+      "guide": "دليل الربط خطوة بخطوة: docs/whatsapp-setup.md",
+      "errorInUse": "الرقم ده مربوط بمشروع تاني.",
+      "error": "حصلت مشكلة، حاول تاني."
+    }
   }
 }

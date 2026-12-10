@@ -49,6 +49,16 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openai_api_key: str = ""
 
+    # WhatsApp Cloud API (Meta). The app secret signs webhooks; tokens are per business.
+    whatsapp_verify_token: str = ""
+    whatsapp_app_secret: str = ""
+    whatsapp_graph_url: str = "https://graph.facebook.com/v24.0"
+    # Fernet key for encrypting stored access tokens (Fernet.generate_key()).
+    fernet_key: str = ""
+    # Per-customer inbound rate limit (abuse / LLM cost protection).
+    rate_limit_messages: int = 15
+    rate_limit_window_seconds: int = 300
+
     # Chat LLM (tool calling). Model empty = provider default.
     llm_provider: Literal["gemini", "openai"] = "gemini"
     llm_model: str = ""

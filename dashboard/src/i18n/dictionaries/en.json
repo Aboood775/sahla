@@ -146,5 +146,33 @@
     "online": "online",
     "humanNow": "with a human",
     "you": "you (customer)"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Connect your WhatsApp number and tune your bot.",
+    "whatsapp": {
+      "title": "WhatsApp connection",
+      "body": "Use an official WhatsApp Business number from Meta (WhatsApp Cloud API). The access token is stored encrypted.",
+      "phoneNumberId": "Phone number ID",
+      "wabaId": "WhatsApp Business Account ID",
+      "displayPhone": "WhatsApp number",
+      "accessToken": "Access token",
+      "tokenHint": "It won't be shown again after saving.",
+      "connect": "Connect number",
+      "connecting": "Connecting…",
+      "connected": "Connected",
+      "notVerified": "Saved but not verified",
+      "notVerifiedHint": "Meta rejected the token or number. Check the details or create a new token and try again.",
+      "verify": "Test connection",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect this number? The bot will stop replying on WhatsApp.",
+      "replace": "Change details",
+      "webhookTitle": "Webhook setup in Meta",
+      "webhookUrl": "Callback URL",
+      "webhookToken": "Verify token: same value as WHATSAPP_VERIFY_TOKEN on the server",
+      "guide": "Step-by-step guide: docs/whatsapp-setup.md",
+      "errorInUse": "This number is connected to another business.",
+      "error": "Something went wrong. Please try again."
+    }
   }
 }

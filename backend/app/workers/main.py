@@ -8,9 +8,13 @@ from arq.connections import RedisSettings
 
 from app.config import get_settings
 from app.core.db import get_sessionmaker
+from app.core.ratelimit import RedisRateLimiter
+from app.llm.chat import get_chat
 from app.llm.embeddings import get_embeddings
 from app.rag.ingest import ingest_document
 from app.rag.storage import get_storage
+from app.whatsapp.inbound import Inbound
+from app.whatsapp.processing import Deps, default_sender_factory, process_inbound
 
 logging.basicConfig(level=get_settings().log_level)
 
@@ -20,6 +24,17 @@ async def startup(ctx: dict[str, Any]) -> None:
     ctx["sessionmaker"] = get_sessionmaker()
     ctx["storage"] = get_storage()
     ctx["embeddings"] = get_embeddings()
+    settings = ctx["settings"]
+    ctx["wa_deps"] = Deps(
+        sessionmaker=ctx["sessionmaker"],
+        chat=get_chat(),
+        embeddings=ctx["embeddings"],
+        settings=settings,
+        sender_factory=default_sender_factory(settings),
+        limiter=RedisRateLimiter(
+            ctx["redis"], settings.rate_limit_messages, settings.rate_limit_window_seconds
+        ),
+    )
 
 
 async def ingest_document_task(ctx: dict[str, Any], document_id: str) -> str | None:
@@ -33,8 +48,12 @@ async def ingest_document_task(ctx: dict[str, Any], document_id: str) -> str | N
     return status.value if status else None
 
 
+async def process_whatsapp_message(ctx: dict[str, Any], message: dict[str, Any]) -> str:
+    return await process_inbound(Inbound.model_validate(message), ctx["wa_deps"])
+
+
 class WorkerSettings:
-    functions: ClassVar[list[Any]] = [ingest_document_task]
+    functions: ClassVar[list[Any]] = [ingest_document_task, process_whatsapp_message]
     on_startup = startup
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)
     max_jobs = 5

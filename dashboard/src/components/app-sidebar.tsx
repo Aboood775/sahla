@@ -33,7 +33,7 @@ const ITEMS: Item[] = [
   { key: "bookings", icon: CalendarDays },
   { key: "catalog", icon: UtensilsCrossed },
   { key: "knowledge", icon: BookOpen },
-  { key: "settings", icon: Settings },
+  { key: "settings", href: "settings", icon: Settings },
 ];
 
 type Props = {

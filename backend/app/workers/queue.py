@@ -6,15 +6,15 @@ from fastapi import Depends, Request
 
 
 class Queue(Protocol):
-    async def enqueue(self, function: str, *args: Any) -> None: ...
+    async def enqueue(self, function: str, *args: Any, job_id: str | None = None) -> None: ...
 
 
 class ArqQueue:
     def __init__(self, pool: Any) -> None:
         self._pool = pool
 
-    async def enqueue(self, function: str, *args: Any) -> None:
-        await self._pool.enqueue_job(function, *args)
+    async def enqueue(self, function: str, *args: Any, job_id: str | None = None) -> None:
+        await self._pool.enqueue_job(function, *args, _job_id=job_id)
 
 
 def get_queue(request: Request) -> Queue:

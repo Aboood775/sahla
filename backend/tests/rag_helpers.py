@@ -35,7 +35,7 @@ class RecordingQueue:
     def __init__(self) -> None:
         self.jobs: list[tuple[str, tuple[Any, ...]]] = []
 
-    async def enqueue(self, function: str, *args: Any) -> None:
+    async def enqueue(self, function: str, *args: Any, job_id: str | None = None) -> None:
         self.jobs.append((function, args))
 
     def pop_document_ids(self) -> list[uuid.UUID]:

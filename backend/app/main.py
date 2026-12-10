@@ -9,8 +9,18 @@ from arq.connections import RedisSettings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import businesses, catalog, health, knowledge, playground, slots
+from app.api import (
+    businesses,
+    catalog,
+    health,
+    inbox,
+    knowledge,
+    playground,
+    slots,
+    whatsapp,
+)
 from app.config import get_settings
+from app.webhooks import whatsapp as whatsapp_webhook
 from app.workers.queue import ArqQueue
 
 log = logging.getLogger(__name__)
@@ -42,7 +52,17 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for module in (health, businesses, catalog, slots, knowledge, playground):
+    for module in (
+        health,
+        businesses,
+        catalog,
+        slots,
+        knowledge,
+        playground,
+        inbox,
+        whatsapp,
+        whatsapp_webhook,
+    ):
         app.include_router(module.router)
     return app
 

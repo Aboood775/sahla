@@ -108,3 +108,21 @@ async def test_rolling_summary_trims_history(db_session: AsyncSession) -> None:
     assert ctx.conversation.summary == "- العميل سأل 3 أسئلة"
     assert "العميل سأل 3 أسئلة" in main_request[0]["content"]
     assert len(main_request) == 1 + 4  # system + last 4 messages only
+
+
+def test_promises_handoff_detection() -> None:
+    from app.agent.loop import promises_handoff
+
+    assert promises_handoff("حقك عليا. هحولك حالاً بحد من الإدارة.")
+    assert promises_handoff("أبشر، بحوّلك لأحد من الفريق")
+    assert promises_handoff("I'll connect you with a team member now.")
+    assert not promises_handoff("معنديش المعلومة دي. تحب أحولك لحد من الفريق؟")
+    assert not promises_handoff("الكشري الكبير بـ 45 جنيه")
+
+
+async def test_promised_handoff_is_enforced(db_session: AsyncSession) -> None:
+    ctx = await seeded_context(db_session, "restaurant")
+    chat = ScriptedChat(say("آسفين جداً، هحولك حالاً لحد من الإدارة."))
+    result = await Agent(chat, get_settings()).respond(ctx, "الأكل وصل بارد!!")
+    assert result.status is ConversationStatus.human
+    assert result.trace[-1]["result"]["auto"] is True
