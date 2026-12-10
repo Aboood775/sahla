@@ -30,7 +30,13 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[lan
 
   return (
     <div className="flex min-h-svh flex-1 flex-col lg:flex-row">
-      <AppSidebar lang={lang} appName={dict.common.appName} t={dict.nav} footer={footer} />
+      <AppSidebar
+        lang={lang}
+        appName={dict.common.appName}
+        t={dict.nav}
+        alerts={{ needsHumanToast: dict.inbox.needsHumanToast, open: dict.inbox.open }}
+        footer={footer}
+      />
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
   );

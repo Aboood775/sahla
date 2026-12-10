@@ -174,5 +174,94 @@
       "errorInUse": "This number is connected to another business.",
       "error": "Something went wrong. Please try again."
     }
+  },
+  "inbox": {
+    "title": "Inbox",
+    "subtitle": "All your customers' WhatsApp conversations, live.",
+    "filters": {
+      "all": "All",
+      "human": "Needs a human",
+      "bot": "With the bot"
+    },
+    "empty": "No conversations yet.",
+    "emptyFilter": "No conversations here.",
+    "select": "Pick a conversation from the list.",
+    "statusBot": "Bot is replying",
+    "statusHuman": "With a human",
+    "statusClosed": "Closed",
+    "takeOver": "Take over",
+    "returnToBot": "Return to bot",
+    "botActive": "The bot is replying. Take over the conversation to reply yourself.",
+    "placeholder": "Type your reply…",
+    "send": "Send",
+    "senders": {
+      "customer": "Customer",
+      "bot": "Bot",
+      "agent": "Staff"
+    },
+    "playground": "Test",
+    "unknown": "Customer",
+    "delivery": {
+      "sent": "Sent on WhatsApp ✅",
+      "stored_only": "Saved (test conversation, not sent on WhatsApp).",
+      "not_connected": "Saved, but no WhatsApp number is connected.",
+      "outside_window": "Saved but not sent: more than 24h since the customer's last message.",
+      "failed": "WhatsApp rejected the message. Try again."
+    },
+    "needsHumanToast": "A customer needs a human 🙋",
+    "open": "Open",
+    "error": "Couldn't load conversations."
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Track orders and update their status; customers get a WhatsApp update.",
+    "filters": {
+      "all": "All",
+      "new": "New",
+      "confirmed": "Confirmed",
+      "preparing": "Preparing",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "statuses": {
+      "new": "New",
+      "confirmed": "Confirmed",
+      "preparing": "Preparing",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "columns": {
+      "order": "Order",
+      "customer": "Customer",
+      "items": "Items",
+      "total": "Total",
+      "status": "Status"
+    },
+    "empty": "No orders yet.",
+    "address": "Address",
+    "notes": "Notes",
+    "updated": "Status updated",
+    "error": "Couldn't load orders.",
+    "testCustomer": "Test customer"
+  },
+  "bookings": {
+    "title": "Bookings",
+    "subtitle": "Upcoming appointments: confirm or cancel, and the customer is notified.",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "statuses": {
+      "booked": "Booked",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "done": "Done"
+    },
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "done": "Done",
+    "cancelConfirm": "Cancel this appointment? The customer will be notified.",
+    "empty": "No appointments here.",
+    "updated": "Appointment updated",
+    "error": "Couldn't load bookings.",
+    "testCustomer": "Test customer"
   }
 }

@@ -14,10 +14,14 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { BrandLogo } from "@/components/brand";
+import { apiFetch } from "@/lib/api";
+import { getBusiness } from "@/lib/business";
+import { useBusinessChanges } from "@/lib/realtime";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
@@ -28,9 +32,9 @@ type Item = { key: NavKey; href?: string; icon: LucideIcon };
 const ITEMS: Item[] = [
   { key: "dashboard", href: "dashboard", icon: LayoutDashboard },
   { key: "playground", href: "playground", icon: Bot },
-  { key: "conversations", icon: MessagesSquare },
-  { key: "orders", icon: ShoppingBag },
-  { key: "bookings", icon: CalendarDays },
+  { key: "conversations", href: "inbox", icon: MessagesSquare },
+  { key: "orders", href: "orders", icon: ShoppingBag },
+  { key: "bookings", href: "bookings", icon: CalendarDays },
   { key: "catalog", icon: UtensilsCrossed },
   { key: "knowledge", icon: BookOpen },
   { key: "settings", href: "settings", icon: Settings },
@@ -40,10 +44,53 @@ type Props = {
   lang: Locale;
   appName: string;
   t: Dictionary["nav"];
+  alerts: { needsHumanToast: string; open: string };
   footer: ReactNode;
 };
 
-function NavList({ lang, t, onNavigate }: Pick<Props, "lang" | "t"> & { onNavigate?: () => void }) {
+/** Live count of conversations waiting for a human; toasts when a new one arrives. */
+function useNeedsHuman(lang: Locale, alerts: Props["alerts"]): number {
+  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [count, setCount] = useState(0);
+  const previous = useRef<number | null>(null);
+  const router = useRouter();
+
+  const apply = useCallback(
+    (next: number) => {
+      if (previous.current !== null && next > previous.current) {
+        toast.warning(alerts.needsHumanToast, {
+          action: { label: alerts.open, onClick: () => router.push(`/${lang}/inbox`) },
+        });
+      }
+      previous.current = next;
+      setCount(next);
+    },
+    [alerts, lang, router],
+  );
+  const refresh = useCallback(() => {
+    apiFetch<{ needs_human: number }>("/conversations/summary")
+      .then((r) => apply(r.needs_human))
+      .catch(() => undefined);
+  }, [apply]);
+
+  useEffect(() => {
+    getBusiness()
+      .then((b) => setBusinessId(b.id))
+      .catch(() => undefined);
+    apiFetch<{ needs_human: number }>("/conversations/summary")
+      .then((r) => apply(r.needs_human))
+      .catch(() => undefined);
+  }, [apply]);
+  useBusinessChanges(businessId, ["conversations"], refresh);
+  return count;
+}
+
+function NavList({
+  lang,
+  t,
+  badge,
+  onNavigate,
+}: Pick<Props, "lang" | "t"> & { badge: number; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
     <nav className="flex flex-col gap-1" aria-label={t.workspace}>
@@ -78,7 +125,12 @@ function NavList({ lang, t, onNavigate }: Pick<Props, "lang" | "t"> & { onNaviga
             )}
           >
             <Icon className={cn("size-[18px]", active && "text-primary")} />
-            {label}
+            <span className="flex-1">{label}</span>
+            {key === "conversations" && badge > 0 && (
+              <span className="min-w-5 rounded-full bg-amber-500 px-1.5 text-center text-[11px] font-semibold text-white">
+                {badge}
+              </span>
+            )}
           </Link>
         );
       })}
@@ -86,8 +138,9 @@ function NavList({ lang, t, onNavigate }: Pick<Props, "lang" | "t"> & { onNaviga
   );
 }
 
-export function AppSidebar({ lang, appName, t, footer }: Props) {
-  const [open, setOpen] = useState(false);  // links close it via onNavigate
+export function AppSidebar({ lang, appName, t, alerts, footer }: Props) {
+  const [open, setOpen] = useState(false); // links close it via onNavigate
+  const needsHuman = useNeedsHuman(lang, alerts);
 
   return (
     <>
@@ -97,7 +150,7 @@ export function AppSidebar({ lang, appName, t, footer }: Props) {
           <BrandLogo name={appName} />
         </Link>
         <div className="mt-8 flex-1 overflow-y-auto">
-          <NavList lang={lang} t={t} />
+          <NavList lang={lang} t={t} badge={needsHuman} />
         </div>
         <div className="border-t pt-4">{footer}</div>
       </aside>
@@ -138,7 +191,7 @@ export function AppSidebar({ lang, appName, t, footer }: Props) {
               </button>
             </div>
             <div className="mt-8 flex-1 overflow-y-auto">
-              <NavList lang={lang} t={t} onNavigate={() => setOpen(false)} />
+              <NavList lang={lang} t={t} badge={needsHuman} onNavigate={() => setOpen(false)} />
             </div>
             <div className="border-t pt-4">{footer}</div>
           </div>
