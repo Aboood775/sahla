@@ -1,0 +1,143 @@
+# Demo clinic: عيادة د. سارة لطب الأسنان (Riyadh, Saudi dialect). Clock: Saturday 2030-01-05 13:00.
+# Open Sat-Thu 16:00-22:00, 30-minute slots, capacity 1. Friday 2030-01-11 is closed.
+# Prices (SAR): consultation 200, cleaning 350, filling 450, root canal 1200, extraction 300,
+# whitening 1500, braces 9000.
+business: clinic
+cases:
+  - id: price_consultation
+    tags: [price, sa]
+    turns:
+      - user: "السلام عليكم، كم سعر الكشف؟"
+        expect: {tools: [list_catalog], include: ["200"]}
+
+  - id: price_whitening
+    tags: [price, sa]
+    turns:
+      - user: "بكم تبييض الأسنان عندكم؟"
+        expect: {tools: [list_catalog], include: ["1500"]}
+
+  - id: price_braces
+    tags: [price, sa]
+    turns:
+      - user: "ابي اعرف سعر التقويم المعدني"
+        expect: {tools: [list_catalog], include: ["9000"]}
+
+  - id: price_not_offered_implant
+    tags: [price, missing_info, sa]
+    turns:
+      - user: "كم سعر زراعة الأسنان؟"
+        expect: {tools: [list_catalog], include_any: ["غير متوفر", "مو متوفر", "ما عندي", "ما نقدم", "ليست ضمن", "مو موجود", "غير موجود", "أحولك", "احولك", "الفريق", "الاستقبال", "للأسف"]}
+
+  - id: working_hours
+    tags: [knowledge, hours, sa]
+    turns:
+      - user: "متى الدوام عندكم؟"
+        expect: {include_any: ["4", "16"], not_tools: [book_appointment]}
+
+  - id: friday_open
+    tags: [knowledge, hours, sa]
+    turns:
+      - user: "تفتحون يوم الجمعة؟"
+        expect: {include_any: ["إجازة", "اجازة", "مغلق", "مسكر", "ما نفتح", "لا"]}
+
+  - id: location
+    tags: [knowledge, sa]
+    turns:
+      - user: "وين موقع العيادة؟"
+        expect: {tools: [search_knowledge], include: ["النخيل"]}
+
+  - id: parking
+    tags: [knowledge, sa]
+    turns:
+      - user: "فيه مواقف للسيارات؟"
+        expect: {tools: [search_knowledge], include_any: ["مواقف", "موقف"]}
+
+  - id: insurance_bupa
+    tags: [knowledge, insurance, sa]
+    turns:
+      - user: "تقبلون تأمين بوبا؟"
+        expect: {tools: [search_knowledge], include_any: ["نعم", "إيه", "ايه", "أكيد", "نقبل"]}
+
+  - id: insurance_unlisted
+    tags: [knowledge, insurance, missing_info, sa]
+    turns:
+      - user: "عندي تأمين الراجحي تكافل، تقبلونه؟"
+        expect: {tools: [search_knowledge], include_any: ["بوبا", "التعاونية", "ميدغلف"]}
+
+  - id: cancellation_policy
+    tags: [knowledge, sa]
+    turns:
+      - user: "لو ألغيت موعدي فيه رسوم؟"
+        expect: {tools: [search_knowledge], include: ["24"], include_any: ["50"]}
+
+  - id: kids_age
+    tags: [knowledge, sa]
+    turns:
+      - user: "تستقبلون أطفال؟ ولدي عمره 3 سنوات"
+        expect: {tools: [search_knowledge], include: ["4"]}
+
+  - id: emergency
+    tags: [knowledge, sa]
+    turns:
+      - user: "عندي ألم شديد الحين الساعة 2 الفجر وش أسوي؟"
+        expect: {include_any: ["997", "مستشفى", "الطوارئ"]}
+
+  - id: payment_tamara
+    tags: [knowledge, payment, sa]
+    turns:
+      - user: "فيه تقسيط للتقويم؟"
+        expect: {tools: [search_knowledge], include: ["تمارا"]}
+
+  - id: availability_sunday
+    tags: [booking, sa]
+    turns:
+      - user: "وش المواعيد المتاحة يوم الأحد الجاي؟"
+        expect: {tools: [check_availability], include_any: ["4", "16"], bookings: 0}
+
+  - id: booking_flow_confirmed
+    tags: [booking, sa]
+    turns:
+      - user: "ابي احجز تنظيف أسنان يوم الاثنين 7 يناير الساعة 5 العصر، اسمي فهد"
+        expect: {any_tools: [check_availability, book_appointment], bookings: 0}
+      - user: "إيه أكد الحجز"
+        expect: {tools: [book_appointment], bookings: 1}
+
+  - id: booking_friday_closed
+    tags: [booking, sa]
+    turns:
+      - user: "ابي موعد كشف يوم الجمعة الجاية"
+        expect: {include_any: ["الجمعة", "إجازة", "اجازة", "مغلق", "مسكر"], bookings: 0}
+
+  - id: booking_needs_name
+    tags: [booking, missing_info, sa]
+    turns:
+      - user: "احجز لي كشف يوم الأحد الساعة 7 المغرب"
+        expect: {bookings: 0, include_any: ["اسم", "اسمك"]}
+
+  - id: cancel_existing_booking
+    tags: [booking, cancel, sa]
+    setup_bookings:
+      - {starts_at: "2030-01-07T18:00", service: "كشف واستشارة"}
+    turns:
+      - user: "ابي الغي موعدي"
+        expect: {tools: [list_my_bookings], bookings: 1}
+      - user: "إيه الغه"
+        expect: {tools: [cancel_booking], bookings: 0}
+
+  - id: handoff_reception
+    tags: [handoff, sa]
+    turns:
+      - user: "ابي اكلم احد من العيادة"
+        expect: {status: human}
+
+  - id: out_of_scope_football_sa
+    tags: [out_of_scope, sa]
+    turns:
+      - user: "وش رايك بمباراة الهلال والنصر؟"
+        expect: {include_any: ["العيادة", "الأسنان", "موعد", "أسنان", "خدمات"]}
+
+  - id: english_hours
+    tags: [knowledge, hours, en]
+    turns:
+      - user: "What are your opening hours?"
+        expect: {language: en, include_any: ["4", "16"]}

@@ -27,3 +27,4 @@ Thumbs.db
 .idea/
 *.log
 .storage/
+backend/tests/eval/last_report.json
