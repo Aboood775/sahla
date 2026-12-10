@@ -564,5 +564,38 @@
       "m3": "Confirm",
       "m4": "Confirmed ✅ Your order arrives in about 45 minutes. Enjoy!"
     }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 10, 2026",
+    "intro": "Sahla helps businesses (restaurants, clinics and shops) answer their customers on WhatsApp with an AI assistant. This page explains what data we handle and why.",
+    "sections": [
+      [
+        "What we collect",
+        "The business owner's account data (email) and the business data they enter (menu, prices, hours, documents). From the business's WhatsApp customers: their WhatsApp number, display name, message text, and the orders and bookings they make."
+      ],
+      [
+        "How we use it",
+        "To let the assistant answer customers, take orders, book appointments and hand conversations to a human, and to show the business owner their conversations and statistics in the dashboard. We do not use the data for advertising and we never sell it."
+      ],
+      [
+        "Who can access it",
+        "Only the business owner and their team can see their business's conversations. We use service providers to run the platform: Meta (WhatsApp), Supabase (database and storage), Vercel (hosting) and Google Gemini (generating replies). Each processes data only as needed to provide the service."
+      ],
+      [
+        "Security",
+        "WhatsApp access tokens are stored encrypted, every business is isolated from the others, and customer numbers and messages are never written to server logs."
+      ],
+      [
+        "Retention and deletion",
+        "Data is kept while the business account is active. Business owners can delete their documents and products at any time and can ask for the whole account to be deleted. If you are a customer and want your conversations with a business deleted, contact that business and it will request the deletion."
+      ],
+      [
+        "Contact",
+        "For any privacy question or data deletion request, contact us through the project's GitHub page."
+      ]
+    ],
+    "back": "Back to home",
+    "link": "Privacy policy"
   }
 }

@@ -188,7 +188,12 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
         </section>
       </main>
 
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">{t.footer}</footer>
+      <footer className="border-t py-8 text-center text-sm text-muted-foreground">
+        <p>{t.footer}</p>
+        <Link href={`/${lang}/privacy`} className="mt-2 inline-block underline underline-offset-4 hover:text-foreground">
+          {dict.privacy.link}
+        </Link>
+      </footer>
     </div>
   );
 }
