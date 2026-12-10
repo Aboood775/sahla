@@ -6,6 +6,9 @@ from typing import Literal
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Fixed at the schema level: changing it needs a migration.
+EMBEDDING_DIM = 768
+
 
 class Settings(BaseSettings):
     """Typed settings. Values come from env vars, then backend/.env, then the repo-root .env."""
@@ -23,14 +26,33 @@ class Settings(BaseSettings):
 
     # Database (Supabase Postgres + pgvector)
     database_url: str = ""
+    db_echo: bool = False
 
     # Supabase
     supabase_url: str = ""
     supabase_publishable_key: str = ""
     supabase_secret_key: str = ""
+    supabase_jwt_audience: str = "authenticated"
 
     # Queue
     redis_url: str = "redis://localhost:6379/0"
+
+    @property
+    def async_database_url(self) -> str:
+        """DATABASE_URL rewritten for the asyncpg driver."""
+        url = self.database_url
+        for prefix in ("postgresql://", "postgres://"):
+            if url.startswith(prefix):
+                return "postgresql+asyncpg://" + url[len(prefix) :]
+        return url
+
+    @property
+    def supabase_jwks_url(self) -> str:
+        return f"{self.supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
+
+    @property
+    def supabase_issuer(self) -> str:
+        return f"{self.supabase_url.rstrip('/')}/auth/v1"
 
 
 @lru_cache

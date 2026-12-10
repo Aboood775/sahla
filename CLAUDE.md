@@ -72,7 +72,7 @@ docker-compose.yml  # postgres+pgvector, redis for local dev
 - `slot_rules(id, business_id, weekday, start_time, end_time, slot_minutes, capacity)`
 - `customers(id, business_id, wa_id, name, phone, created_at)`
 - `conversations(id, business_id, customer_id, status['bot','human','closed'], last_message_at)`
-- `messages(id, conversation_id, direction['in','out'], sender['customer','bot','agent'], type, content, wa_message_id unique, created_at)`
+- `messages(id, business_id, conversation_id, direction['in','out'], sender['customer','bot','agent'], type, content, wa_message_id unique, created_at)`
 - `orders(id, business_id, customer_id, items jsonb, total, status['new','confirmed','preparing','delivered','cancelled'], address, notes, created_at)`
 - `bookings(id, business_id, customer_id, service, starts_at, status['booked','confirmed','cancelled','done'], notes)`
 - `usage_events(id, business_id, kind, tokens_in, tokens_out, created_at)`
