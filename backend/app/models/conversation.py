@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import DateTime, ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import CreatedAt, TenantModel, str_enum
@@ -70,3 +70,8 @@ class Message(CreatedAt, TenantModel):
     type: Mapped[str] = mapped_column(String(32), nullable=False, server_default="text")
     content: Mapped[str] = mapped_column(Text, nullable=False)
     wa_message_id: Mapped[str | None] = mapped_column(String(128), unique=True)
+    # clock_timestamp(), not now(): now() is frozen per transaction, so a customer message and the
+    # bot's reply saved together would tie and history could come back out of order.
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp(), nullable=False
+    )

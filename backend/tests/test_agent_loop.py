@@ -41,6 +41,8 @@ async def test_tool_loop_reply_and_usage(db_session: AsyncSession) -> None:
         (MessageSender.customer, "بكام الكشري الكبير؟"),
         (MessageSender.bot, "الكشري الكبير بـ 45 جنيه"),
     ]
+    # Saved in one transaction, yet strictly ordered (clock_timestamp, not now()).
+    assert msgs[0].created_at < msgs[1].created_at
     kinds = list(
         await db_session.scalars(
             select(UsageEvent.kind).where(UsageEvent.business_id == ctx.business.id)
