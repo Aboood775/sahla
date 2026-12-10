@@ -5,5 +5,8 @@
       "maxDuration": 60,
       "excludeFiles": "{tests/**,alembic/**,.venv/**,.storage/**,**/__pycache__/**}"
     }
-  }
+  },
+  "regions": [
+    "fra1"
+  ]
 }

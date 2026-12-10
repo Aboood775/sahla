@@ -8,6 +8,7 @@ dependencies = [
     "arq>=0.28.0",
     "asyncpg>=0.32.0",
     "fastapi>=0.166.0",
+    "httpx>=0.29.0",
     "openai>=3.66.0",
     "pgvector>=0.5.1",
     "pydantic-settings>=2.16.4",
