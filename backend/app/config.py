@@ -34,8 +34,24 @@ class Settings(BaseSettings):
     supabase_secret_key: str = ""
     supabase_jwt_audience: str = "authenticated"
 
+    # Storage for uploaded knowledge files
+    storage_backend: Literal["supabase", "local"] = "supabase"
+    storage_bucket: str = "documents"
+    local_storage_dir: str = ".storage"
+    max_upload_mb: int = 10
+
     # Queue
     redis_url: str = "redis://localhost:6379/0"
+
+    # Embeddings: "gemini"/"openai" use OpenAI-compatible APIs; "fake" is offline (tests/dev)
+    embeddings_provider: Literal["gemini", "openai", "fake"] = "gemini"
+    embeddings_model: str = ""  # empty = provider default
+    gemini_api_key: str = ""
+    openai_api_key: str = ""
+
+    # RAG
+    chunk_size_chars: int = 900
+    chunk_overlap_chars: int = 150
 
     @property
     def async_database_url(self) -> str:

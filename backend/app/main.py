@@ -1,15 +1,40 @@
 """FastAPI application entrypoint."""
 
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from arq import create_pool
+from arq.connections import RedisSettings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import businesses, catalog, health, slots
+from app.api import businesses, catalog, health, knowledge, slots
 from app.config import get_settings
+from app.workers.queue import ArqQueue
+
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    pool = None
+    if settings.app_env != "test":
+        try:
+            pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
+            app.state.queue = ArqQueue(pool)
+        except OSError as exc:
+            # The API still serves reads; uploads return 500 until Redis is reachable.
+            log.warning("Redis unavailable (%s): background jobs disabled", exc)
+    yield
+    if pool is not None:
+        await pool.aclose()
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
-    app = FastAPI(title=settings.app_name, version="0.1.0")
+    app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -17,10 +42,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    app.include_router(health.router)
-    app.include_router(businesses.router)
-    app.include_router(catalog.router)
-    app.include_router(slots.router)
+    for module in (health, businesses, catalog, slots, knowledge):
+        app.include_router(module.router)
     return app
 
 

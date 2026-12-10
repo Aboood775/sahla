@@ -5,11 +5,16 @@ description = "Sahla: WhatsApp AI customer-support SaaS backend"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1",
+    "arq>=0.28.0",
     "asyncpg>=0.32.0",
     "fastapi>=0.166.0",
+    "openai>=3.66.0",
     "pgvector>=0.5.1",
     "pydantic-settings>=2.16.4",
     "pyjwt[crypto]>=2.15.1",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.34",
     "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn[standard]>=0.56.0",
 ]
