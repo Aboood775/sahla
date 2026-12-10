@@ -3,7 +3,18 @@ import { type NextRequest, NextResponse } from "next/server";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { updateSession } from "@/lib/supabase/proxy";
 
-const PROTECTED = ["/dashboard"];
+const PROTECTED = [
+  "/dashboard",
+  "/onboarding",
+  "/playground",
+  "/inbox",
+  "/orders",
+  "/bookings",
+  "/analytics",
+  "/catalog",
+  "/knowledge",
+  "/settings",
+];
 const AUTH_PAGES = ["/login", "/signup"];
 
 // Arabic is the default; the user's last choice (cookie) wins.

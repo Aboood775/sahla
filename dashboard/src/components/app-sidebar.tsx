@@ -37,8 +37,8 @@ const ITEMS: Item[] = [
   { key: "orders", href: "orders", icon: ShoppingBag },
   { key: "bookings", href: "bookings", icon: CalendarDays },
   { key: "analytics", href: "analytics", icon: BarChart3 },
-  { key: "catalog", icon: UtensilsCrossed },
-  { key: "knowledge", icon: BookOpen },
+  { key: "catalog", href: "catalog", icon: UtensilsCrossed },
+  { key: "knowledge", href: "knowledge", icon: BookOpen },
   { key: "settings", href: "settings", icon: Settings },
 ];
 

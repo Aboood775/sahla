@@ -10,26 +10,14 @@ import { Label } from "@/components/ui/label";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { apiFetch } from "@/lib/api";
 import { type Business, getBusiness } from "@/lib/business";
-
-type Day = "sat" | "sun" | "mon" | "tue" | "wed" | "thu" | "fri";
-const DAYS: Day[] = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"];
-type DayHours = { open: boolean; from: string; to: string };
+import { HoursEditor, hoursFromApi, hoursToApi, type WeekHours } from "@/components/hours-editor";
 
 const selectClass =
   "h-11 w-full rounded-lg border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
-function toForm(hours: Business["hours"]): Record<Day, DayHours> {
-  return Object.fromEntries(
-    DAYS.map((d) => {
-      const range = hours[d]?.[0];
-      return [d, { open: Boolean(range), from: range?.open.slice(0, 5) ?? "09:00", to: range?.close.slice(0, 5) ?? "22:00" }];
-    }),
-  ) as Record<Day, DayHours>;
-}
-
 export function BotSettings({ t }: { t: Dictionary["settings"]["bot"] }) {
   const [business, setBusiness] = useState<Business | null>(null);
-  const [hours, setHours] = useState<Record<Day, DayHours> | null>(null);
+  const [hours, setHours] = useState<WeekHours | null>(null);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -37,7 +25,7 @@ export function BotSettings({ t }: { t: Dictionary["settings"]["bot"] }) {
     getBusiness()
       .then((b) => {
         setBusiness(b);
-        setHours(toForm(b.hours));
+        setHours(hoursFromApi(b.hours));
       })
       .catch(() => setFailed(true));
   }, []);
@@ -52,9 +40,7 @@ export function BotSettings({ t }: { t: Dictionary["settings"]["bot"] }) {
       dialect: String(form.get("dialect") ?? "eg"),
       tone: String(form.get("tone") ?? ""),
       timezone: String(form.get("timezone") ?? "Africa/Cairo"),
-      hours: Object.fromEntries(
-        DAYS.filter((d) => hours[d].open).map((d) => [d, [{ open: hours[d].from, close: hours[d].to }]]),
-      ),
+      hours: hoursToApi(hours),
       handoff_keywords: String(form.get("keywords") ?? "")
         .split(/[,،\n]/)
         .map((k) => k.trim())
@@ -72,9 +58,6 @@ export function BotSettings({ t }: { t: Dictionary["settings"]["bot"] }) {
       setSaving(false);
     }
   }
-
-  const setDay = (d: Day, patch: Partial<DayHours>) =>
-    setHours((h) => (h ? { ...h, [d]: { ...h[d], ...patch } } : h));
 
   return (
     <section className="rounded-2xl border bg-card p-6">
@@ -122,30 +105,7 @@ export function BotSettings({ t }: { t: Dictionary["settings"]["bot"] }) {
 
           <fieldset className="sm:col-span-2">
             <legend className="mb-2 text-sm font-medium">{t.hours}</legend>
-            <div className="divide-y rounded-xl border">
-              {DAYS.map((d) => (
-                <div key={d} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
-                  <label className="flex w-32 items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={hours[d].open}
-                      onChange={(e) => setDay(d, { open: e.target.checked })}
-                      className="size-4 accent-[var(--primary)]"
-                    />
-                    {t.days[d]}
-                  </label>
-                  {hours[d].open ? (
-                    <div className="flex items-center gap-2 text-sm" dir="ltr">
-                      <input type="time" aria-label={`${t.days[d]} ${t.from}`} value={hours[d].from} onChange={(e) => setDay(d, { from: e.target.value })} className="h-9 rounded-lg border bg-transparent px-2" />
-                      <span className="text-muted-foreground">–</span>
-                      <input type="time" aria-label={`${t.days[d]} ${t.to}`} value={hours[d].to} onChange={(e) => setDay(d, { to: e.target.value })} className="h-9 rounded-lg border bg-transparent px-2" />
-                    </div>
-                  ) : (
-                    <span className="text-sm text-muted-foreground">{t.closed}</span>
-                  )}
-                </div>
-              ))}
-            </div>
+            <HoursEditor value={hours} onChange={setHours} t={t} />
           </fieldset>
 
           <div className="flex flex-col gap-2 sm:col-span-2">

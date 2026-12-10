@@ -56,7 +56,7 @@
     "welcome": "Welcome",
     "signedInAs": "Signed in as",
     "emptyTitle": "No business on your account yet",
-    "emptyBody": "The business setup page is coming soon. Meanwhile we can load a demo restaurant so you can try the bot.",
+    "emptyBody": "Start by adding your business, or try a demo restaurant or clinic.",
     "types": {
       "restaurant": "Restaurant",
       "clinic": "Clinic",
@@ -98,7 +98,8 @@
     "tryTitle": "Try your bot now",
     "tryBody": "Chat with it as a customer and see how it replies before connecting WhatsApp.",
     "tryCta": "Open Playground",
-    "loadError": "Couldn't load your business data. Make sure the server is running."
+    "loadError": "Couldn't load your business data. Make sure the server is running.",
+    "setupCta": "Set up your business"
   },
   "nav": {
     "dashboard": "Home",
@@ -136,7 +137,7 @@
     "toolsUsed": "Used {n} tool(s)",
     "tokens": "tokens",
     "noBusinessTitle": "No business data yet",
-    "noBusinessBody": "Add your business details first (or load the demo restaurant), then come back to try the bot.",
+    "noBusinessBody": "Start by adding your business, or try a demo restaurant or clinic.",
     "errorBackend": "The server isn't reachable. Make sure the backend is running on localhost:8000.",
     "errorGeneric": "Something went wrong. Please try again.",
     "inspectorTitle": "What did the bot do?",
@@ -146,7 +147,8 @@
     "result": "Result",
     "online": "online",
     "humanNow": "with a human",
-    "you": "you (customer)"
+    "you": "you (customer)",
+    "setupCta": "Set up your business"
   },
   "settings": {
     "title": "Settings",
@@ -339,5 +341,98 @@
     "tokens": "tokens",
     "empty": "No activity in this period yet.",
     "error": "Couldn't load analytics."
+  },
+  "onboarding": {
+    "title": "Welcome to Sahla 👋",
+    "subtitle": "Let's set up your business's bot in two minutes.",
+    "choose": "How would you like to start?",
+    "own": "With my business",
+    "ownBody": "Enter your business name, type and hours, then add your menu and files.",
+    "demo": "Demo data",
+    "demoBody": "Try the bot right away on a ready business with a menu, hours and FAQs.",
+    "demoRestaurant": "Restaurant in Zagazig (Egyptian)",
+    "demoClinic": "Dental clinic in Riyadh (Saudi)",
+    "creatingDemo": "Preparing the demo business…",
+    "stepType": "Business type",
+    "stepDetails": "Business details",
+    "stepHours": "Opening hours",
+    "next": "Next",
+    "back": "Back",
+    "finish": "Done, let's go",
+    "finishing": "Setting up…",
+    "tonePresets": [
+      "friendly and brief",
+      "formal and polite",
+      "fun and light"
+    ],
+    "keywordsDefault": {
+      "eg": "موظف، المدير، شكوى",
+      "sa": "موظف، الإدارة، شكوى",
+      "en": "human, manager, complaint"
+    },
+    "error": "Something went wrong. Please try again.",
+    "exists": "You already have a business."
+  },
+  "catalog": {
+    "title": "Menu & services",
+    "subtitle": "Items and prices the bot relies on. It never quotes a price that isn't here.",
+    "add": "Add item",
+    "search": "Search the menu…",
+    "empty": "No items yet. Add your first one.",
+    "noMatch": "No results.",
+    "nameAr": "Arabic name",
+    "nameEn": "English name (optional)",
+    "price": "Price",
+    "currency": "Currency",
+    "category": "Category",
+    "categoryHint": "e.g. grills, drinks, services",
+    "description": "Description (optional)",
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "noCategory": "No category",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this item?",
+    "saved": "Saved ✅",
+    "deleted": "Deleted",
+    "error": "Something went wrong. Please try again.",
+    "loadError": "Couldn't load the menu."
+  },
+  "knowledge": {
+    "title": "Knowledge base",
+    "subtitle": "Upload your menu, FAQs or policies, and the bot answers from them.",
+    "drop": "Drop a file here or click to choose",
+    "dropHint": "PDF, Word or TXT, up to 10 MB",
+    "uploading": "Uploading…",
+    "pasteTitle": "Or paste text",
+    "pasteName": "Title",
+    "pasteNamePlaceholder": "e.g. Delivery policy",
+    "pasteText": "Text",
+    "pasteSave": "Add text",
+    "docs": "Files",
+    "empty": "No files yet.",
+    "chunks": "parts",
+    "status": {
+      "pending": "Waiting",
+      "processing": "Processing…",
+      "ready": "Ready",
+      "failed": "Failed"
+    },
+    "reprocess": "Reprocess",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this file? The bot will no longer know its content.",
+    "uploaded": "Uploaded, processing now",
+    "deleted": "Deleted",
+    "error": "Something went wrong. Please try again.",
+    "tooBig": "File is larger than 10 MB.",
+    "badType": "Unsupported file type.",
+    "testTitle": "Test search",
+    "testHint": "Ask a question and see what the bot finds in your files.",
+    "testPlaceholder": "e.g. How much is delivery?",
+    "testButton": "Search",
+    "testEmpty": "Nothing found.",
+    "loadError": "Couldn't load files."
   }
 }

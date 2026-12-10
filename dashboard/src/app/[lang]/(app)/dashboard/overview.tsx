@@ -12,6 +12,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -30,6 +31,7 @@ const fill = (s: string, vars: Record<string, string | number>) =>
 
 export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"] }) {
   const [load, setLoad] = useState<Load>({ state: "loading" });
+  const router = useRouter();
 
   useEffect(() => {
     Promise.all([
@@ -38,10 +40,12 @@ export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"]
       apiFetch<Doc[]>("/knowledge/documents"),
     ])
       .then(([business, items, docs]) => setLoad({ state: "ready", data: { business, items: items.length, docs } }))
-      .catch((e) =>
-        setLoad({ state: e instanceof ApiError && e.code === "business_not_found" ? "empty" : "error" }),
-      );
-  }, []);
+      .catch((e) => {
+        const missing = e instanceof ApiError && e.code === "business_not_found";
+        setLoad({ state: missing ? "empty" : "error" });
+        if (missing) router.replace(`/${lang}/onboarding`); // new account: set up the business first
+      });
+  }, [lang, router]);
 
   if (load.state === "loading") return <Skeleton />;
   if (load.state === "error") {
@@ -53,6 +57,9 @@ export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"]
         <Store className="mx-auto size-10 text-muted-foreground" />
         <h1 className="mt-4 text-xl font-semibold">{t.emptyTitle}</h1>
         <p className="mx-auto mt-2 max-w-md text-muted-foreground">{t.emptyBody}</p>
+        <Link href={`/${lang}/onboarding`} className={cn(buttonVariants(), "mt-5 h-11 px-6")}>
+          {t.setupCta}
+        </Link>
       </div>
     );
   }

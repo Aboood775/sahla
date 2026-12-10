@@ -140,6 +140,9 @@ export function PlaygroundChat({ lang, t }: { lang: Locale; t: Dictionary["playg
       <div className="rounded-2xl border border-dashed bg-card p-10 text-center">
         <p className="font-medium">{t.noBusinessTitle}</p>
         <p className="mt-1 text-sm text-muted-foreground">{t.noBusinessBody}</p>
+        <a href={`/${lang}/onboarding`} className="mt-4 inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground">
+          {t.setupCta}
+        </a>
       </div>
     );
   }
