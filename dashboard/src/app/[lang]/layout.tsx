@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
+import { Alexandria, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { DirectionProvider } from "@/components/ui/direction";
@@ -9,9 +9,14 @@ import { getDictionary } from "@/i18n/dictionaries";
 
 import "../globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const notoArabic = Noto_Sans_Arabic({ variable: "--font-noto-arabic", subsets: ["arabic"] });
+// Body: IBM Plex Sans Arabic (Arabic + Latin, very readable). Headings: Alexandria.
+const body = IBM_Plex_Sans_Arabic({
+  variable: "--font-body",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+const display = Alexandria({ variable: "--font-display", subsets: ["arabic", "latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -33,12 +38,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={lang}
       dir={dir}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <DirectionProvider direction={dir}>
           {children}
-          <Toaster position={dir === "rtl" ? "top-left" : "top-right"} />
+          <Toaster position={dir === "rtl" ? "top-left" : "top-right"} richColors />
         </DirectionProvider>
       </body>
     </html>

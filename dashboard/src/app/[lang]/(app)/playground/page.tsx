@@ -11,10 +11,10 @@ export default async function PlaygroundPage({ params }: PageProps<"/[lang]/play
   const dict = await getDictionary(lang);
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-4 sm:p-6">
       <div>
-        <h1 className="text-2xl font-semibold">{dict.playground.title}</h1>
-        <p className="text-sm text-muted-foreground">{dict.playground.subtitle}</p>
+        <h1 className="text-2xl font-bold">{dict.playground.title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{dict.playground.subtitle}</p>
       </div>
       <PlaygroundChat lang={lang} t={dict.playground} />
     </main>

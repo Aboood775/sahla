@@ -36,18 +36,83 @@
       "emailNotConfirmed": "Please confirm your email first. Check your inbox.",
       "userExists": "This email is already registered. Try logging in.",
       "generic": "Something went wrong. Please try again."
+    },
+    "hero": {
+      "title": "Customers asking on WhatsApp? Sahla answers them right, any time.",
+      "body": "A smart assistant that knows your menu, prices and hours, takes orders, books appointments, and hands over to you when a customer needs a person.",
+      "features": [
+        "Replies in Egyptian, Saudi and English",
+        "Never invents prices or slots: it uses your data",
+        "Take over any chat at any moment"
+      ],
+      "chatCustomer": "How much is a large koshari? Do you deliver to El Qawmeya?",
+      "chatBot": "Large koshari is 45 EGP 😋 And yes, we deliver to El Qawmeya for 15 EGP. Shall I order it for you?",
+      "chatName": "Abu Ali Restaurant",
+      "chatStatus": "online"
     }
   },
   "dashboard": {
-    "title": "Dashboard",
+    "title": "Home",
     "welcome": "Welcome",
     "signedInAs": "Signed in as",
-    "emptyTitle": "Nothing here yet",
-    "emptyBody": "Next we'll add your business profile, menu, and WhatsApp connection."
+    "emptyTitle": "No business on your account yet",
+    "emptyBody": "The business setup page is coming soon. Meanwhile we can load a demo restaurant so you can try the bot.",
+    "types": {
+      "restaurant": "Restaurant",
+      "clinic": "Clinic",
+      "shop": "Shop",
+      "other": "Business"
+    },
+    "dialects": {
+      "eg": "Egyptian",
+      "sa": "Saudi",
+      "en": "English"
+    },
+    "setupTitle": "Get your bot ready",
+    "setupProgress": "{done} of {total} steps",
+    "steps": {
+      "business": [
+        "Business profile",
+        "Name, type, dialect and opening hours"
+      ],
+      "catalog": [
+        "Menu & services",
+        "{n} items with prices"
+      ],
+      "catalogEmpty": "Add your items and prices",
+      "knowledge": [
+        "Knowledge base",
+        "{n} files ready"
+      ],
+      "knowledgeEmpty": "Upload your menu or FAQs",
+      "whatsapp": [
+        "Connect WhatsApp",
+        "Soon: connect your business number"
+      ]
+    },
+    "stats": {
+      "items": "Items & services",
+      "docs": "Knowledge files",
+      "chunks": "Facts the bot knows"
+    },
+    "tryTitle": "Try your bot now",
+    "tryBody": "Chat with it as a customer and see how it replies before connecting WhatsApp.",
+    "tryCta": "Open Playground",
+    "loadError": "Couldn't load your business data. Make sure the server is running."
   },
   "nav": {
     "dashboard": "Home",
-    "playground": "Playground"
+    "playground": "Playground",
+    "conversations": "Inbox",
+    "orders": "Orders",
+    "bookings": "Bookings",
+    "knowledge": "Knowledge base",
+    "catalog": "Menu & services",
+    "settings": "Settings",
+    "soon": "Soon",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "workspace": "Dashboard"
   },
   "playground": {
     "title": "Playground",
@@ -72,6 +137,14 @@
     "noBusinessTitle": "No business data yet",
     "noBusinessBody": "Add your business details first (or load the demo restaurant), then come back to try the bot.",
     "errorBackend": "The server isn't reachable. Make sure the backend is running on localhost:8000.",
-    "errorGeneric": "Something went wrong. Please try again."
+    "errorGeneric": "Something went wrong. Please try again.",
+    "inspectorTitle": "What did the bot do?",
+    "inspectorHint": "Click any bot reply to see the tools it used and the data they returned.",
+    "inspectorNoTools": "This reply used no tools.",
+    "arguments": "Arguments",
+    "result": "Result",
+    "online": "online",
+    "humanNow": "with a human",
+    "you": "you (customer)"
   }
 }

@@ -58,9 +58,11 @@ def _parse_args(raw: str) -> dict[str, Any]:
 
 
 class OpenAICompatibleChat:
-    def __init__(self, base_url: str, api_key: str, model: str) -> None:
+    def __init__(self, base_url: str, api_key: str, model: str, max_retries: int = 2) -> None:
         self.model = model
-        self._client = AsyncOpenAI(base_url=base_url, api_key=api_key, max_retries=2, timeout=90)
+        self._client = AsyncOpenAI(
+            base_url=base_url, api_key=api_key, max_retries=max_retries, timeout=90
+        )
 
     async def complete(
         self, messages: list[Message], tools: list[ToolSpec] | None = None, temperature: float = 0.3

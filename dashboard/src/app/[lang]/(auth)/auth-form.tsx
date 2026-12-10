@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertCircle, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 
@@ -21,14 +22,15 @@ export function AuthForm({ mode, lang, t }: Props) {
 
   if (state.checkEmail) {
     return (
-      <p role="status" className="rounded-lg bg-muted p-4 text-sm leading-relaxed">
-        {t.checkEmail}
-      </p>
+      <div role="status" className="flex gap-3 rounded-xl bg-brand-soft p-4 text-sm leading-relaxed">
+        <MailCheck className="mt-0.5 size-5 shrink-0 text-primary" />
+        <p>{t.checkEmail}</p>
+      </div>
     );
   }
 
   return (
-    <form action={action} className="flex flex-col gap-4" noValidate>
+    <form action={action} className="flex flex-col gap-5" noValidate>
       <input type="hidden" name="lang" value={lang} />
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">{t.email}</Label>
@@ -39,6 +41,7 @@ export function AuthForm({ mode, lang, t }: Props) {
           dir="ltr"
           autoComplete="email"
           required
+          className="h-11"
           defaultValue={state.email}
           aria-invalid={state.error ? true : undefined}
         />
@@ -53,6 +56,7 @@ export function AuthForm({ mode, lang, t }: Props) {
           autoComplete={mode === "login" ? "current-password" : "new-password"}
           minLength={8}
           required
+          className="h-11"
           aria-describedby="password-hint"
           aria-invalid={state.error ? true : undefined}
         />
@@ -62,12 +66,16 @@ export function AuthForm({ mode, lang, t }: Props) {
       </div>
 
       {state.error ? (
-        <p role="alert" className="text-sm text-destructive">
+        <p
+          role="alert"
+          className="flex items-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive"
+        >
+          <AlertCircle className="size-4 shrink-0" />
           {t.errors[state.error]}
         </p>
       ) : null}
 
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" disabled={pending} className="h-11 w-full text-base">
         {pending ? t.submitting : mode === "login" ? t.loginButton : t.signupButton}
       </Button>
 
