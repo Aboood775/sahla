@@ -9,7 +9,7 @@ Everything runs on free plans that need **no credit card**:
 | Database, Auth, Storage, Realtime | **Supabase** free | Pauses after a week idle; the keep-alive workflow prevents that |
 | LLM + embeddings | **Gemini API** free tier | Rate-limited; automatic fallback model |
 
-> Render's free plan now asks for card verification, so we don't use it. `render.yaml` stays in the repo for anyone who adds a card. Its `inline` queue mode also works on any always-on container host.
+> Render's free plan now asks for card verification, so we don't use it. On any always-on container host, the backend's Dockerfile with `QUEUE_BACKEND=inline` runs the API and background jobs in one process.
 
 ## How background work runs on serverless
 With `QUEUE_BACKEND=background`, the WhatsApp webhook and file uploads return right away. The job (agent reply, document ingestion) runs right after the response, inside the same function invocation (Starlette background tasks). `backend/vercel.json` gives it up to 60 seconds.
@@ -21,7 +21,7 @@ Install the Vercel GitHub app on the `sahla` repository: <https://github.com/app
 
 ## 2. Backend project (`sahla-api`)
 - Import the repo and set **Root Directory** to `backend`. Vercel detects FastAPI (`app/main.py`).
-- Environment variables: paste `.env.render`-style content in **Settings → Environment Variables → Import .env**:
+- Environment variables: paste `.env`-style content in **Settings → Environment Variables → Import .env**:
   - `APP_ENV=production`, `QUEUE_BACKEND=background`, `STORAGE_BACKEND=supabase`, `EMBEDDINGS_PROVIDER=gemini`, `LLM_PROVIDER=gemini`
   - `CORS_ORIGIN_REGEX=^https://sahla[a-z0-9-]*\.vercel\.app$`
   - `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `FERNET_KEY`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`
