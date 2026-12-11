@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سهلة — 3 اتجاهات تصميم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --mono: "JetBrains Mono", monospace; --head: "Alexandria", sans-serif; --body: "IBM Plex Sans Arabic", sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050507; color: #ECECF1; font-family: var(--body); }
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; direction: ltr; }
+  .concept { position: relative; min-height: 100vh; overflow: hidden; display: flex; align-items: center; border-bottom: 1px solid #ffffff14; }
+  .wrap { position: relative; z-index: 2; width: min(1180px, 92vw); margin: auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 110px 0 80px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; gap: 40px; } }
+  .topbar { position: absolute; top: 0; inset-inline: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 22px 4vw; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 600; font-size: 20px; }
+  .navlinks { display: flex; gap: 26px; font-size: 14px; opacity: .75; }
+  @media (max-width: 700px) { .navlinks { display: none; } }
+  h1 { font-family: var(--head); font-weight: 800; font-size: clamp(40px, 6vw, 76px); line-height: 1.15; letter-spacing: -.01em; }
+  .lead { margin-top: 22px; font-size: 18px; line-height: 1.9; opacity: .72; max-width: 520px; }
+  .ctas { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .btn { font-family: var(--body); font-weight: 600; font-size: 15px; padding: 14px 26px; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s, box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px); }
+  .ghost { background: transparent; color: inherit; border: 1px solid #ffffff2e; }
+  .tags { display: flex; gap: 8px; margin-top: 30px; flex-wrap: wrap; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid #ffffff1f; opacity: .7; direction: ltr; }
+  .reveal span { display: inline-block; opacity: 0; transform: translateY(40px) rotate(2deg); filter: blur(8px); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
+  .phone { position: relative; width: min(360px, 86vw); margin-inline: auto; border-radius: 34px; padding: 16px; transform-style: preserve-3d; transition: transform .15s ease-out; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.7; margin-top: 10px; opacity: 0; transform: translateY(12px); animation: pop .6s forwards; }
+  .msg.in { border-end-end-radius: 4px; }
+  .msg.out { margin-inline-start: auto; border-end-start-radius: 4px; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  .chip { position: absolute; font-family: var(--mono); font-size: 11px; padding: 8px 12px; border-radius: 10px; direction: ltr; animation: float 6s ease-in-out infinite; backdrop-filter: blur(10px); }
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  .marquee { position: absolute; bottom: 0; inset-inline: 0; z-index: 2; overflow: hidden; border-top: 1px solid #ffffff12; padding: 14px 0; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .track { display: flex; gap: 48px; width: max-content; animation: slide 30s linear infinite; font-family: var(--head); font-size: 15px; opacity: .45; }
+  @keyframes slide { to { transform: translateX(50%); } }
+  .grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .spot { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .pick { position: absolute; top: 84px; inset-inline-start: 4vw; z-index: 3; }
+
+  /* A — Aurora */
+  #a { background: #07060C; }
+  #a .aurora { position: absolute; inset: -20%; z-index: 0; filter: blur(70px); opacity: .85; }
+  #a .blob { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: drift 18s ease-in-out infinite alternate; }
+  #a .b1 { width: 46vw; height: 46vw; background: #6D4AFF; top: 5%; right: 5%; }
+  #a .b2 { width: 38vw; height: 38vw; background: #FF5FA2; top: 40%; right: 35%; animation-duration: 22s; }
+  #a .b3 { width: 34vw; height: 34vw; background: #18C8B4; top: 15%; right: 55%; animation-duration: 26s; }
+  @keyframes drift { 33% { transform: translate(8vw, 6vh) scale(1.15); } 66% { transform: translate(-6vw, 10vh) scale(.9); } 100% { transform: translate(4vw, -8vh) scale(1.05); } }
+  #a .accent { background: linear-gradient(90deg, #B9A6FF, #FF8EC0, #7FF0E0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #a .primary { background: #F4F2FF; color: #0A0812; box-shadow: 0 0 40px #8B6CFF66; }
+  #a .phone { background: #ffffff0d; border: 1px solid #ffffff24; backdrop-filter: blur(24px); box-shadow: 0 30px 80px #0008, inset 0 1px 0 #ffffff2a; }
+  #a .msg.in { background: #ffffff14; } #a .msg.out { background: #8B6CFF; color: #fff; }
+  #a .chip { background: #ffffff10; border: 1px solid #ffffff22; }
+
+  /* B — Constellation */
+  #b { background: #020403; }
+  #b canvas { position: absolute; inset: 0; z-index: 0; }
+  #b .accent { color: #3DFFA2; text-shadow: 0 0 30px #3DFFA266; }
+  #b .primary { background: #3DFFA2; color: #02140B; box-shadow: 0 0 0 1px #3DFFA2, 0 0 40px #3DFFA255; }
+  #b h1 { font-weight: 600; }
+  #b .phone { background: #06110C; border: 1px solid #3DFFA23a; box-shadow: 0 0 60px #3DFFA21a; }
+  #b .msg.in { background: #0E2018; } #b .msg.out { background: #3DFFA2; color: #02140B; }
+  #b .chip { background: #06110Ccc; border: 1px solid #3DFFA244; color: #9BFFD0; }
+  #b .term { font-family: var(--mono); font-size: 12px; margin-top: 28px; padding: 14px 16px; border: 1px solid #3DFFA22a; border-radius: 10px; background: #04100A; color: #9BFFD0; direction: ltr; text-align: left; line-height: 1.9; max-width: 460px; }
+  #b .cursor { display: inline-block; width: 8px; height: 14px; background: #3DFFA2; vertical-align: middle; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* C — Gold spiral */
+  #c { background: radial-gradient(ellipse at 70% 40%, #1C1526 0%, #0B0910 55%, #060508 100%); }
+  #c .accent { color: #E9BE6E; font-style: normal; }
+  #c .primary { background: linear-gradient(180deg, #F4D08B, #D9A54E); color: #1A1206; box-shadow: 0 10px 40px #D9A54E44; }
+  #c .spiral { position: absolute; z-index: 0; left: 6vw; top: 50%; width: min(620px, 70vw); transform: translateY(-50%); opacity: .9; }
+  #c .spiral path { stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: draw 4s cubic-bezier(.6,.1,.2,1) .3s forwards; }
+  #c .spiral .glow { filter: blur(18px); opacity: .55; }
+  #c .spin { transform-origin: 300px 300px; animation: spin 60s linear infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #c .phone { background: #120E18e6; border: 1px solid #E9BE6E33; box-shadow: 0 40px 100px #000a; }
+  #c .msg.in { background: #221B2C; } #c .msg.out { background: #E9BE6E; color: #1A1206; }
+  #c .chip { background: #120E18cc; border: 1px solid #E9BE6E40; color: #F2D9A6; }
+  #c .stat { margin-top: 36px; display: flex; gap: 34px; }
+  #c .stat b { display: block; font-family: var(--head); font-size: 30px; color: #E9BE6E; direction: ltr; text-align: right; }
+  #c .stat small { opacity: .6; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- A -->
+<section class="concept" id="a">
+  <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="grain"></div><div class="spot"></div>
+  <div class="topbar"><div class="brand"><svg width="30" height="30" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#ffffff14" stroke="#ffffff30"/><path d="M20 22a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1 6 6M26 16l8-2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>سهلة</div><div class="navlinks"><span>المميزات</span><span>الأسعار</span><span>دخول</span></div></div>
+  <div class="pick label">A — Aurora glass</div>
+  <div class="wrap">
+    <div>
+      <h1 class="reveal"><span>واتساب</span> <span>مشروعك</span><br><span class="accent">بيرد</span> <span class="accent">لوحده.</span></h1>
+      <p class="lead">مساعد ذكي بيعرف منيوك وأسعارك ومواعيدك، وبيرد على عملائك بلهجتهم 24 ساعة.</p>
+      <div class="ctas"><button class="btn primary">ابدأ مجاناً</button><button class="btn ghost">شوف بيشتغل إزاي</button></div>
+      <div class="tags"><span class="tag">AI agent</span><span class="tag">WhatsApp Cloud API</span><span class="tag">RAG</span><span class="tag">24/7</span></div>
+    </div>
+    <div style="position:relative">
+      <div class="phone tilt">
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 4px 12px;border-bottom:1px solid #ffffff18"><div style="width:34px;height:34px;border-radius:50%;background:#8B6CFF"></div><div><div style="font-weight:600;font-size:14px">مطعم أبو علي</div><div style="font-size:11px;opacity:.6">متصل الآن</div></div></div>
+        <div class="msg in" style="animation-delay:.6s">بكام الكشري الكبير؟</div>
+        <div class="msg out" style="animation-delay:1.4s">الكبير بـ 45 جنيه 😋 تحب أطلبهولك؟</div>
+        <div class="msg in" style="animation-delay:2.2s">أيوه 2 وتوصيل للقومية</div>
+        <div class="msg out" style="animation-delay:3s">تمام ✅ الإجمالي 105 جنيه، هيوصل في 45 دقيقة</div>
+      </div>
+      <div class="chip" style="top:-6%;right:-4%">order.created ✓</div>
+      <div class="chip" style="bottom:4%;left:-6%;animation-delay:-3s">reply 1.8s</div>
+    </div>
+  </div>
+  <div class="marquee"><div class="track"><span>مطاعم</span><span>عيادات</span><span>صالونات</span><span>محلات</span><span>كافيهات</span><span>صيدليات</span><span>مطاعم</span><span>عيادات</span><span>صالونات</span><span>محلات</span><span>كافيهات</span><span>صيدليات</span></div></div>
+</section>
+
+<!-- B -->
+<section class="concept" id="b">
+  <canvas id="net"></canvas><div class="grain"></div>
+  <div class="topbar"><div class="brand"><svg width="30" height="30" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#06110C" stroke="#3DFFA255"/><path d="M20 22a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1 6 6M26 16l8-2" fill="none" stroke="#3DFFA2" stroke-width="2.4" stroke-linecap="round"/></svg>سهلة</div><div class="navlinks"><span>المميزات</span><span>الأسعار</span><span>دخول</span></div></div>
+  <div class="pick label">B — Signal network</div>
+  <div class="wrap">
+    <div>
+      <h1 class="reveal"><span>كل</span> <span>رسالة</span><br><span class="accent">ليها</span> <span class="accent">رد.</span></h1>
+      <p class="lead">سهلة بتربط واتساب مشروعك بمساعد ذكي: بيجاوب، وياخد الطلب، ويحجز الميعاد، ويحوّل لموظف لما يلزم.</p>
+      <div class="ctas"><button class="btn primary">ابدأ مجاناً</button><button class="btn ghost">جرّب البوت</button></div>
+      <div class="term">&gt; incoming: "عندكم توصيل للقومية؟"<br>&gt; search_knowledge("توصيل") ✓<br>&gt; reply: "أيوه، التوصيل 15 جنيه" <span class="cursor"></span></div>
+    </div>
+    <div style="position:relative">
+      <div class="phone tilt">
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 4px 12px;border-bottom:1px solid #3DFFA222"><div style="width:34px;height:34px;border-radius:50%;background:#3DFFA2"></div><div><div style="font-weight:600;font-size:14px">عيادة د. سارة</div><div style="font-size:11px;opacity:.6">متصل الآن</div></div></div>
+        <div class="msg in" style="animation-delay:.6s">ابغى موعد تنظيف اسنان بكرة</div>
+        <div class="msg out" style="animation-delay:1.4s">متاح 10:00 و 1:30، أي وقت يناسبك؟</div>
+        <div class="msg in" style="animation-delay:2.2s">10 الصبح</div>
+        <div class="msg out" style="animation-delay:3s">تم حجزك ✅ نشوفك بكرة 10:00</div>
+      </div>
+      <div class="chip" style="top:-5%;right:-6%">book_appointment()</div>
+      <div class="chip" style="bottom:6%;left:-8%;animation-delay:-2s">dialect: sa</div>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="concept" id="c">
+  <svg class="spiral" viewBox="0 0 600 600" aria-hidden="true">
+    <g class="spin">
+      <path class="glow" d="M300 320a20 20 0 1 1 20-20 40 40 0 1 1-40-40 80 80 0 1 1 80 80 160 160 0 1 1-160-160M380 220 L560 180" fill="none" stroke="#E9BE6E" stroke-width="22" stroke-linecap="round"/>
+      <path d="M300 320a20 20 0 1 1 20-20 40 40 0 1 1-40-40 80 80 0 1 1 80 80 160 160 0 1 1-160-160M380 220 L560 180" fill="none" stroke="#E9BE6E" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="grain"></div><div class="spot"></div>
+  <div class="topbar"><div class="brand"><svg width="30" height="30" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1C1526" stroke="#E9BE6E44"/><path d="M20 22a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1 6 6M26 16l8-2" fill="none" stroke="#E9BE6E" stroke-width="2.4" stroke-linecap="round"/></svg>سهلة</div><div class="navlinks"><span>المميزات</span><span>الأسعار</span><span>دخول</span></div></div>
+  <div class="pick label">C — Gold spiral (logo)</div>
+  <div class="wrap">
+    <div>
+      <h1 class="reveal"><span>خدمة</span> <span>عملاء</span><br><span class="accent">بتلف</span> <span class="accent">معاك</span> <span>24 ساعة.</span></h1>
+      <p class="lead">الدوامة الذهبي بتاعة اللوجو هي البطل: بتترسم وبتلف ببطء ورا الكلام، والإضاءة بتتبع الماوس.</p>
+      <div class="ctas"><button class="btn primary">ابدأ مجاناً</button><button class="btn ghost">شوف بيشتغل إزاي</button></div>
+      <div class="stat"><div><b>91.7%</b><small>دقة الردود</small></div><div><b>24/7</b><small>شغال دايماً</small></div><div><b>3</b><small>لهجات</small></div></div>
+    </div>
+    <div style="position:relative">
+      <div class="phone tilt">
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 4px 12px;border-bottom:1px solid #E9BE6E22"><div style="width:34px;height:34px;border-radius:50%;background:#E9BE6E"></div><div><div style="font-weight:600;font-size:14px">مطعم أبو علي</div><div style="font-size:11px;opacity:.6">متصل الآن</div></div></div>
+        <div class="msg in" style="animation-delay:.6s">عايز اعزم العيلة، تقترح إيه؟</div>
+        <div class="msg out" style="animation-delay:1.4s">الكشري العائلي بـ 120 ويكفي 4، ومعاه فرخة مشوية بـ 220 👌</div>
+        <div class="msg in" style="animation-delay:2.2s">تمام اطلبهم</div>
+        <div class="msg out" style="animation-delay:3s">اتأكد ✅ الإجمالي 355 جنيه</div>
+      </div>
+      <div class="chip" style="top:-5%;right:-5%">+24 طلب النهاردة</div>
+      <div class="chip" style="bottom:5%;left:-7%;animation-delay:-3s">handoff: 0</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.reveal span').forEach((s, i) => s.style.animationDelay = (0.12 * i + 0.15) + 's');
+
+  document.querySelectorAll('.concept').forEach(sec => {
+    const spot = sec.querySelector('.spot');
+    const tilt = sec.querySelector('.tilt');
+    sec.addEventListener('mousemove', e => {
+      const r = sec.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const c = sec.id === 'c' ? '#E9BE6E22' : '#ffffff14';
+      if (spot) spot.style.background = `radial-gradient(500px circle at ${x}px ${y}px, ${c}, transparent 60%)`;
+      if (tilt) {
+        const tr = tilt.getBoundingClientRect();
+        const dx = (e.clientX - (tr.left + tr.width / 2)) / tr.width, dy = (e.clientY - (tr.top + tr.height / 2)) / tr.height;
+        tilt.style.transform = `perspective(900px) rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg)`;
+      }
+    });
+    sec.addEventListener('mouseleave', () => { if (tilt) tilt.style.transform = ''; });
+  });
+
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  let W, H, pts = [], mouse = { x: -999, y: -999 };
+  function size() { W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio;
+    pts = Array.from({ length: Math.round(W * H / 22000) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 })); }
+  size(); addEventListener('resize', size);
+  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio }; });
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    const D = 140 * devicePixelRatio;
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (md < D * 1.5) { p.x += (p.x - mouse.x) / md; p.y += (p.y - mouse.y) / md; }
+      ctx.fillStyle = '#3DFFA2'; ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, 7); ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < D) { ctx.globalAlpha = (1 - d / D) * .35; ctx.strokeStyle = '#3DFFA2'; ctx.lineWidth = devicePixelRatio * .6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    requestAnimationFrame(loop);
+  })();
+</script>
+</body>
+</html>

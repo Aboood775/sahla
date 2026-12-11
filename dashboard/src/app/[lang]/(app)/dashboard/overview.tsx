@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { GoldSpiral } from "@/components/brand";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -122,18 +123,18 @@ export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"]
           </ol>
         </section>
 
-        <section className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-brand p-6 text-brand-foreground">
-          <div aria-hidden className="pointer-events-none absolute -end-10 -top-10 size-40 rounded-full bg-saffron/30 blur-2xl" />
+        <section className="grain relative flex flex-col justify-between overflow-hidden rounded-2xl border border-primary/25 bg-[oklch(0.2_0.035_300)] p-6">
+          <GoldSpiral className="absolute -end-20 -top-20 w-64 opacity-40" />
           <div className="relative">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-white/15">
+            <span className="flex size-11 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
               <Lightbulb className="size-5" />
             </span>
             <h2 className="mt-4 text-xl font-semibold">{t.tryTitle}</h2>
-            <p className="mt-2 text-brand-foreground/85">{t.tryBody}</p>
+            <p className="mt-2 text-muted-foreground">{t.tryBody}</p>
           </div>
           <Link
             href={`/${lang}/playground`}
-            className={cn(buttonVariants({ variant: "secondary" }), "relative mt-6 h-11 w-fit gap-2 px-5")}
+            className="btn-gold relative mt-6 inline-flex h-11 w-fit items-center gap-2 rounded-full px-5 font-semibold"
           >
             {t.tryCta}
             <Arrow className="size-4" />

@@ -11,7 +11,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { BrandLogo, BrandMark } from "@/components/brand";
+import { BrandLogo, BrandMark, GoldSpiral } from "@/components/brand";
+import { RevealWords, Spotlight } from "@/components/landing-effects";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { buttonVariants } from "@/components/ui/button";
 import { isLocale } from "@/i18n/config";
@@ -34,85 +35,124 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
   const t = dict.landing;
   const signup = `/${lang}/signup`;
 
+  const [titleTop, titleGold = ""] = t.hero.title.split("\n");
+  const topWords = titleTop.split(" ").length;
+
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
+    <div className="flex flex-1 flex-col bg-background">
+      <header className="fixed top-0 z-30 w-full border-b border-white/5 bg-background/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <Link href={`/${lang}`}>
             <BrandLogo name={dict.common.appName} />
           </Link>
-          <nav className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
-            <a href="#how" className="hover:text-foreground">{t.nav.how}</a>
-            <a href="#features" className="hover:text-foreground">{t.nav.features}</a>
-            <a href="#pricing" className="hover:text-foreground">{t.nav.pricing}</a>
+          <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
+            <a href="#how" className="transition-colors hover:text-foreground">{t.nav.how}</a>
+            <a href="#features" className="transition-colors hover:text-foreground">{t.nav.features}</a>
+            <a href="#pricing" className="transition-colors hover:text-foreground">{t.nav.pricing}</a>
           </nav>
           <div className="flex items-center gap-2">
             <LanguageSwitcher lang={lang} label={dict.common.switchLanguage} />
             <Link href={`/${lang}/login`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden sm:inline-flex")}>
               {t.nav.login}
             </Link>
-            <Link href={signup} className={buttonVariants({ size: "sm" })}>{t.nav.start}</Link>
+            <Link href={signup} className="btn-gold inline-flex h-9 items-center rounded-full px-4 text-sm font-semibold transition-transform hover:-translate-y-0.5">
+              {t.nav.start}
+            </Link>
           </div>
         </div>
       </header>
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute -top-40 end-[-10%] size-[520px] rounded-full bg-brand-soft blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute top-40 start-[-10%] size-72 rounded-full bg-saffron/20 blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+        <Spotlight className="night-glow grain relative flex min-h-[100svh] items-center overflow-hidden">
+                    <div className="relative z-[2] mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pt-28 pb-24 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <span className="inline-flex rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">{t.hero.badge}</span>
-              <h1 className="mt-5 whitespace-pre-line text-4xl leading-tight font-bold sm:text-5xl">{t.hero.title}</h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.hero.body}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={signup} className={cn(buttonVariants(), "h-12 px-7 text-base")}>{t.hero.cta}</Link>
-                <a href="#how" className={cn(buttonVariants({ variant: "outline" }), "h-12 px-7 text-base")}>{t.hero.secondary}</a>
+              <span className="inline-flex rounded-full border border-primary/25 bg-primary/5 px-3 py-1 text-xs text-primary/90">
+                {t.hero.badge}
+              </span>
+              <h1 className="mt-6 text-[clamp(2.2rem,4.4vw,3.9rem)] leading-[1.2] font-extrabold">
+                <RevealWords text={titleTop} />
+                <br />
+                <RevealWords text={titleGold} start={topWords} className="text-gold" />
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.hero.body}</p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href={signup} className="btn-gold inline-flex h-12 items-center rounded-full px-8 text-base font-semibold transition-transform hover:-translate-y-0.5">
+                  {t.hero.cta}
+                </Link>
+                <a href="#how" className="inline-flex h-12 items-center rounded-full border border-white/15 px-7 text-base transition-colors hover:bg-white/5">
+                  {t.hero.secondary}
+                </a>
               </div>
-              <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
+              <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6">
                 {t.stats.map(([value, label]) => (
                   <div key={label}>
-                    <dt className="font-heading text-2xl font-bold text-primary tabular-nums" dir="ltr">{value}</dt>
+                    <dt className="font-heading text-3xl font-bold text-gold tabular-nums" dir="ltr">{value}</dt>
                     <dd className="mt-1 text-xs leading-snug text-muted-foreground">{label}</dd>
                   </div>
                 ))}
               </dl>
             </div>
 
-            {/* Phone mock */}
-            <div className="mx-auto w-full max-w-sm rounded-[2rem] border-8 border-foreground/90 bg-foreground/90 shadow-2xl">
-              <div className="overflow-hidden rounded-[1.4rem] bg-background">
-                <div className="flex items-center gap-3 bg-primary px-4 py-3 text-primary-foreground">
-                  <BrandMark className="size-9 rounded-full bg-white/15 shadow-none" />
+            {/* Phone */}
+            <div className="relative mx-auto w-full max-w-sm">
+              <GoldSpiral className="absolute top-1/2 left-1/2 w-[175%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-80" />
+              <div data-tilt className="relative rounded-[2rem] border border-primary/20 bg-card/90 p-4 shadow-[0_40px_100px_-20px_rgb(0_0_0/0.7)] backdrop-blur-xl transition-transform duration-150 ease-out">
+                <div className="flex items-center gap-3 border-b border-white/10 px-1 pb-3">
+                  <BrandMark className="size-10 rounded-full" />
                   <div className="leading-tight">
                     <p className="text-sm font-semibold">{t.chat.name}</p>
-                    <p className="text-xs opacity-80">{t.chat.status}</p>
+                    <p className="text-xs text-muted-foreground">{t.chat.status}</p>
                   </div>
                 </div>
-                <div className="chat-wallpaper flex flex-col gap-2 p-4 text-sm">
-                  <p className="max-w-[82%] self-start rounded-2xl rounded-ss-sm bg-bubble-in px-3 py-2 shadow-sm">{t.chat.m1}</p>
-                  <p className="max-w-[82%] self-end rounded-2xl rounded-se-sm bg-bubble-out px-3 py-2 shadow-sm">{t.chat.m2}</p>
-                  <p className="max-w-[82%] self-start rounded-2xl rounded-ss-sm bg-bubble-in px-3 py-2 shadow-sm">{t.chat.m3}</p>
-                  <p className="max-w-[82%] self-end rounded-2xl rounded-se-sm bg-bubble-out px-3 py-2 shadow-sm">{t.chat.m4}</p>
+                <div className="flex flex-col gap-2 pt-3 text-sm leading-relaxed">
+                  {[t.chat.m1, t.chat.m2, t.chat.m3, t.chat.m4].map((m, i) => (
+                    <p
+                      key={m}
+                      style={{ animationDelay: `${0.6 + i * 0.8}s` }}
+                      className={cn(
+                        "pop-in max-w-[84%] rounded-2xl px-3.5 py-2",
+                        i % 2 === 0 ? "self-start rounded-ss-sm bg-bubble-in" : "btn-gold self-end rounded-se-sm shadow-none",
+                      )}
+                    >
+                      {m}
+                    </p>
+                  ))}
                 </div>
               </div>
+              <span className="float-y absolute -top-5 end-[-6%] rounded-xl border border-primary/30 bg-card/80 px-3 py-2 text-xs text-primary backdrop-blur">
+                {t.chips[0]}
+              </span>
+              <span className="float-y absolute -bottom-5 start-[-6%] rounded-xl border border-primary/30 bg-card/80 px-3 py-2 text-xs text-primary backdrop-blur [animation-delay:-3s]">
+                {t.chips[1]}
+              </span>
             </div>
           </div>
-        </section>
+
+          {/* Business types */}
+          <div className="absolute inset-x-0 bottom-0 z-[2] overflow-hidden border-t border-white/5 py-4 [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
+            <div className="marquee-track flex w-max gap-12 font-heading text-sm text-muted-foreground/70">
+              {[...t.marquee, ...t.marquee].map((m, i) => (
+                <span key={`${m}-${i}`} className="flex items-center gap-12">
+                  {m}
+                  <span className="size-1 rounded-full bg-primary/50" />
+                </span>
+              ))}
+            </div>
+          </div>
+        </Spotlight>
 
         {/* How it works */}
-        <section id="how" className="border-y bg-card/60">
-          <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 className="text-center text-3xl font-bold">{t.howTitle}</h2>
-            <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        <section id="how" className="relative border-t border-white/5">
+          <div className="mx-auto max-w-6xl px-5 py-24">
+            <p className="text-center font-mono text-xs tracking-widest text-primary/80 uppercase" dir="ltr">01 — how</p>
+            <h2 className="mt-3 text-center text-4xl font-bold">{t.howTitle}</h2>
+            <ol className="mt-14 grid gap-6 md:grid-cols-3">
               {t.how.map(([title, body], i) => (
-                <li key={title} className="rounded-2xl border bg-background p-6">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-primary font-heading font-bold text-primary-foreground">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-muted-foreground">{body}</p>
+                <li key={title} className="group relative overflow-hidden rounded-3xl border border-white/8 bg-card/60 p-7 transition-colors hover:border-primary/30">
+                  <span className="font-heading text-6xl font-extrabold text-gold opacity-80" dir="ltr">0{i + 1}</span>
+                  <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
                 </li>
               ))}
             </ol>
@@ -120,17 +160,18 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
         </section>
 
         {/* Features */}
-        <section id="features" className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="text-center text-3xl font-bold">{t.featuresTitle}</h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section id="features" className="mx-auto max-w-6xl px-5 py-24">
+          <p className="text-center font-mono text-xs tracking-widest text-primary/80 uppercase" dir="ltr">02 — features</p>
+          <h2 className="mt-3 text-center text-4xl font-bold">{t.featuresTitle}</h2>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {t.features.map(([title, body], i) => {
               const Icon = FEATURE_ICONS[i];
               return (
-                <div key={title} className="rounded-2xl border bg-card p-6">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-primary">
+                <div key={title} className="rounded-3xl border border-white/8 bg-card/60 p-7 transition-all hover:-translate-y-1 hover:border-primary/30">
+                  <span className="flex size-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
                     <Icon className="size-5" />
                   </span>
-                  <h3 className="mt-4 font-semibold">{title}</h3>
+                  <h3 className="mt-5 font-semibold">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
                 </div>
               );
@@ -139,22 +180,29 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
         </section>
 
         {/* Pricing */}
-        <section id="pricing" className="border-y bg-card/60">
-          <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 className="text-center text-3xl font-bold">{t.pricingTitle}</h2>
-            <p className="mt-2 text-center text-muted-foreground">{t.pricingNote}</p>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <section id="pricing" className="border-y border-white/5 bg-card/30">
+          <div className="mx-auto max-w-6xl px-5 py-24">
+            <p className="text-center font-mono text-xs tracking-widest text-primary/80 uppercase" dir="ltr">03 — pricing</p>
+            <h2 className="mt-3 text-center text-4xl font-bold">{t.pricingTitle}</h2>
+            <p className="mt-3 text-center text-muted-foreground">{t.pricingNote}</p>
+            <div className="mt-14 grid gap-5 md:grid-cols-3">
               {t.plans.map(([name, price, perks], i) => (
-                <div key={name as string} className={cn("flex flex-col rounded-2xl border bg-background p-6", i === 0 && "border-primary ring-2 ring-primary/20")}>
+                <div
+                  key={name as string}
+                  className={cn(
+                    "flex flex-col rounded-3xl border border-white/8 bg-background/60 p-7",
+                    i === 0 && "border-primary/50 shadow-[0_0_60px_-20px_oklch(0.82_0.11_80/0.5)]",
+                  )}
+                >
                   <h3 className="font-semibold">{name}</h3>
-                  <p className="mt-2 font-heading text-3xl font-bold">{price}</p>
-                  <ul className="mt-5 flex-1 space-y-2 text-sm">
+                  <p className={cn("mt-3 font-heading text-4xl font-bold", i === 0 && "text-gold")}>{price}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5 text-sm">
                     {(perks as string[]).map((p) => (
                       <li key={p} className="flex items-center gap-2"><Check className="size-4 text-primary" /> {p}</li>
                     ))}
                   </ul>
                   {i === 0 && (
-                    <Link href={signup} className={cn(buttonVariants(), "mt-6 h-11")}>{t.nav.start}</Link>
+                    <Link href={signup} className="btn-gold mt-7 inline-flex h-11 items-center justify-center rounded-full font-semibold">{t.nav.start}</Link>
                   )}
                 </div>
               ))}
@@ -163,33 +211,39 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
         </section>
 
         {/* FAQ */}
-        <section className="mx-auto max-w-3xl px-5 py-16">
-          <h2 className="text-center text-3xl font-bold">{t.faqTitle}</h2>
-          <div className="mt-8 divide-y rounded-2xl border bg-card">
+        <section className="mx-auto max-w-3xl px-5 py-24">
+          <h2 className="text-center text-4xl font-bold">{t.faqTitle}</h2>
+          <div className="mt-10 divide-y divide-white/8 rounded-3xl border border-white/8 bg-card/50">
             {t.faq.map(([q, a]) => (
-              <details key={q} className="group px-5 py-4">
-                <summary className="cursor-pointer list-none font-medium">{q}</summary>
-                <p className="mt-2 text-muted-foreground">{a}</p>
+              <details key={q} className="group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                  {q}
+                  <span className="text-primary transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{a}</p>
               </details>
             ))}
           </div>
         </section>
 
         {/* CTA */}
-        <section className="px-5 pb-20">
-          <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-brand px-8 py-14 text-center text-brand-foreground">
-            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.1] [background-image:radial-gradient(currentColor_1.2px,transparent_1.2px)] [background-size:22px_22px]" />
-            <h2 className="relative text-3xl font-bold">{t.ctaTitle}</h2>
-            <p className="relative mx-auto mt-3 max-w-xl text-brand-foreground/85">{t.ctaBody}</p>
-            <Link href={signup} className={cn(buttonVariants({ variant: "secondary" }), "relative mt-7 h-12 px-8 text-base")}>
-              {t.nav.start}
-            </Link>
-          </div>
+        <section className="px-5 pb-24">
+          <Spotlight className="grain mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-primary/25 bg-[oklch(0.2_0.035_300)] px-8 py-16 text-center">
+            <GoldSpiral className="absolute -top-24 end-[-6rem] w-80 opacity-40" />
+            <div className="relative z-[2]">
+              <h2 className="text-4xl font-bold">{t.ctaTitle}</h2>
+              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t.ctaBody}</p>
+              <Link href={signup} className="btn-gold mt-8 inline-flex h-12 items-center rounded-full px-9 text-base font-semibold transition-transform hover:-translate-y-0.5">
+                {t.nav.start}
+              </Link>
+            </div>
+          </Spotlight>
         </section>
       </main>
 
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-        <p>{t.footer}</p>
+      <footer className="border-t border-white/5 py-10 text-center text-sm text-muted-foreground">
+        <BrandLogo name={dict.common.appName} className="justify-center" />
+        <p className="mt-4">{t.footer}</p>
         <Link href={`/${lang}/privacy`} className="mt-2 inline-block underline underline-offset-4 hover:text-foreground">
           {dict.privacy.link}
         </Link>

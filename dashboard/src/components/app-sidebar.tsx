@@ -122,14 +122,14 @@ function NavList({
             className={cn(
               "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
               active
-                ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                ? "bg-sidebar-accent text-sidebar-accent-foreground ring-1 ring-primary/25"
                 : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
             )}
           >
             <Icon className={cn("size-[18px]", active && "text-primary")} />
             <span className="flex-1">{label}</span>
             {key === "conversations" && badge > 0 && (
-              <span className="min-w-5 rounded-full bg-amber-500 px-1.5 text-center text-[11px] font-semibold text-white">
+              <span className="min-w-5 rounded-full bg-primary px-1.5 text-center text-[11px] font-semibold text-primary-foreground">
                 {badge}
               </span>
             )}

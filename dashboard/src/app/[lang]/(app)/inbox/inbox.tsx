@@ -209,7 +209,7 @@ export function Inbox({ lang, t }: { lang: Locale; t: Dictionary["inbox"] }) {
               <span
                 className={cn(
                   "rounded-full px-2.5 py-1 text-xs font-medium",
-                  selected.status === "human" ? "bg-amber-100 text-amber-900" : "bg-brand-soft text-primary",
+                  selected.status === "human" ? "bg-amber-500/15 text-amber-200" : "bg-brand-soft text-primary",
                 )}
               >
                 {selected.status === "human" ? t.statusHuman : selected.status === "bot" ? t.statusBot : t.statusClosed}

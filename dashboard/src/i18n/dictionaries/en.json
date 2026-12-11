@@ -563,7 +563,21 @@
       "m2": "Sure 👌 2 large koshari + tea = 100 EGP, delivery 15 EGP. Shall I confirm?",
       "m3": "Confirm",
       "m4": "Confirmed ✅ Your order arrives in about 45 minutes. Enjoy!"
-    }
+    },
+    "marquee": [
+      "Restaurants",
+      "Clinics",
+      "Salons",
+      "Shops",
+      "Cafés",
+      "Pharmacies",
+      "Bakeries",
+      "Gyms"
+    ],
+    "chips": [
+      "+24 orders today",
+      "Replies in 2s"
+    ]
   },
   "privacy": {
     "title": "Privacy policy",

@@ -38,12 +38,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={lang}
       dir={dir}
-      className={`${body.variable} ${display.variable} ${mono.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} ${mono.variable} dark h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <DirectionProvider direction={dir}>
           {children}
-          <Toaster position={dir === "rtl" ? "top-left" : "top-right"} richColors />
+          <Toaster theme="dark" position={dir === "rtl" ? "top-left" : "top-right"} richColors />
         </DirectionProvider>
       </body>
     </html>
