@@ -87,8 +87,10 @@
       "knowledgeEmpty": "Upload your menu or FAQs",
       "whatsapp": [
         "Connect WhatsApp",
-        "Soon: connect your business number"
-      ]
+        "Connect your business WhatsApp number in Settings"
+      ],
+      "whatsappDone": "Connected: {phone}",
+      "connect": "Connect"
     },
     "stats": {
       "items": "Items & services",

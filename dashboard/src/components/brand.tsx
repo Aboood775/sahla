@@ -37,7 +37,7 @@ export function BrandWordmark({ name, className }: { name: string; className?: s
       <span className="font-ruqaa text-[1.9rem] font-bold leading-[1.3]" lang="ar">
         {arabic ? "سَهْلَة" : name}
       </span>
-      <span className="-mt-0.5 font-sans text-[0.5rem] font-semibold tracking-[0.45em] text-primary" dir="ltr">
+      <span className="mt-0.5 font-sans text-[0.5rem] font-semibold tracking-[0.45em] text-primary" dir="ltr">
         SAHLA
       </span>
     </span>

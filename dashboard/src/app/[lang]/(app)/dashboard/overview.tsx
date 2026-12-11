@@ -24,7 +24,8 @@ import { cn } from "@/lib/utils";
 
 type Business = { name: string; type: keyof Dictionary["dashboard"]["types"]; dialect: keyof Dictionary["dashboard"]["dialects"] };
 type Doc = { status: string; chunk_count: number };
-type Data = { business: Business; items: number; docs: Doc[] };
+type WhatsApp = { connected: boolean; verified?: boolean; display_phone?: string | null };
+type Data = { business: Business; items: number; docs: Doc[]; whatsapp: WhatsApp };
 type Load = { state: "loading" } | { state: "ready"; data: Data } | { state: "empty" } | { state: "error" };
 
 const fill = (s: string, vars: Record<string, string | number>) =>
@@ -39,8 +40,11 @@ export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"]
       apiFetch<Business>("/businesses/me"),
       apiFetch<unknown[]>("/catalog/items?limit=500"),
       apiFetch<Doc[]>("/knowledge/documents"),
+      apiFetch<WhatsApp>("/whatsapp/account").catch((): WhatsApp => ({ connected: false })),
     ])
-      .then(([business, items, docs]) => setLoad({ state: "ready", data: { business, items: items.length, docs } }))
+      .then(([business, items, docs, whatsapp]) =>
+        setLoad({ state: "ready", data: { business, items: items.length, docs, whatsapp } }),
+      )
       .catch((e) => {
         const missing = e instanceof ApiError && e.code === "business_not_found";
         setLoad({ state: missing ? "empty" : "error" });
@@ -65,14 +69,21 @@ export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"]
     );
   }
 
-  const { business, items, docs } = load.data;
+  const { business, items, docs, whatsapp } = load.data;
+  const waReady = whatsapp.connected && whatsapp.verified === true;
   const readyDocs = docs.filter((d) => d.status === "ready");
   const chunks = readyDocs.reduce((n, d) => n + d.chunk_count, 0);
   const steps = [
     { done: true, icon: Store, title: t.steps.business[0], body: t.steps.business[1] },
     { done: items > 0, icon: UtensilsCrossed, title: t.steps.catalog[0], body: items > 0 ? fill(t.steps.catalog[1], { n: items }) : t.steps.catalogEmpty },
     { done: readyDocs.length > 0, icon: BookOpen, title: t.steps.knowledge[0], body: readyDocs.length > 0 ? fill(t.steps.knowledge[1], { n: readyDocs.length }) : t.steps.knowledgeEmpty },
-    { done: false, icon: Bot, title: t.steps.whatsapp[0], body: t.steps.whatsapp[1], soon: true },
+    {
+      done: waReady,
+      icon: Bot,
+      title: t.steps.whatsapp[0],
+      body: waReady ? fill(t.steps.whatsappDone, { phone: whatsapp.display_phone ?? "" }) : t.steps.whatsapp[1],
+      href: waReady ? undefined : `/${lang}/settings`,
+    },
   ];
   const done = steps.filter((s) => s.done).length;
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
@@ -115,6 +126,10 @@ export function Overview({ lang, t }: { lang: Locale; t: Dictionary["dashboard"]
                 </div>
                 {s.done ? (
                   <Check className="size-5 text-primary" aria-label="done" />
+                ) : "href" in s && s.href ? (
+                  <Link href={s.href} className="text-sm font-medium text-primary hover:underline">
+                    {t.steps.connect}
+                  </Link>
                 ) : (
                   <Circle className="size-5 text-muted-foreground/40" aria-hidden />
                 )}

@@ -70,7 +70,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
               <span className="inline-flex rounded-full border border-primary/25 bg-primary/5 px-3 py-1 text-xs text-primary/90">
                 {t.hero.badge}
               </span>
-              <h1 className="mt-6 text-[clamp(2.2rem,4.4vw,3.9rem)] leading-[1.2] font-extrabold">
+              <h1 className="mt-6 text-[clamp(2.2rem,4.4vw,3.9rem)] leading-[1.2] ltr:text-[clamp(2rem,3.6vw,3.3rem)] ltr:leading-[1.1] font-extrabold">
                 <RevealWords text={titleTop} />
                 <br />
                 <RevealWords text={titleGold} start={topWords} className="text-gold" />
