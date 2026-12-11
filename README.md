@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/brand/logo-sheet.png" alt="Sahla logo: a gold spiral on a deep plum tile, with the wordmark سهلة / SAHLA" width="720">
+
 # سهلة · Sahla
 
 **An AI WhatsApp assistant for restaurants, clinics and shops, built Arabic-first.**
@@ -8,8 +10,21 @@ It answers customers in Egyptian or Saudi Arabic (or English), takes orders, boo
 
 </div>
 
-> 🎬 **Demo:** _screen recordings go here_
-> `docs/screenshots/playground.gif` · `docs/screenshots/inbox.gif` · `docs/screenshots/whatsapp.gif`
+**Live:** <https://sahla-dun.vercel.app>
+
+## Screenshots
+
+![Landing page: animated gold spiral, headline and a WhatsApp chat preview](docs/screenshots/landing.jpg)
+
+| Playground: chat with the bot and see its tool calls | Dashboard overview |
+|---|---|
+| ![Playground](docs/screenshots/playground.jpg) | ![Dashboard](docs/screenshots/dashboard.jpg) |
+| **Menu and services** | **Analytics** |
+| ![Catalog](docs/screenshots/catalog.jpg) | ![Analytics](docs/screenshots/analytics.jpg) |
+
+![Sign in](docs/screenshots/login.jpg)
+
+> Customer names and the signed-in email are blurred in these screenshots.
 
 ---
 
