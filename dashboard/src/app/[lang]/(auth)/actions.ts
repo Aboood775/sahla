@@ -59,6 +59,8 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
     if (error.code === "user_already_exists") return { error: "userExists", email };
     return { error: "generic", email };
   }
+  // An already-registered email gets a fake user with no identities and no email is sent.
+  if (data.user && data.user.identities?.length === 0) return { error: "userExists", email };
   // With email confirmation on, there is no session yet.
   if (!data.session) return { checkEmail: true, email };
   redirect(`/${lang}/dashboard`);
