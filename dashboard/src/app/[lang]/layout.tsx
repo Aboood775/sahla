@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Alexandria, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria, Aref_Ruqaa, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { DirectionProvider } from "@/components/ui/direction";
@@ -16,6 +16,8 @@ const body = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
 });
 const display = Alexandria({ variable: "--font-display", subsets: ["arabic", "latin"] });
+// Logo wordmark only: Ruqaa calligraphy.
+const ruqaa = Aref_Ruqaa({ variable: "--font-aref-ruqaa", subsets: ["arabic"], weight: ["700"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export function generateStaticParams() {
@@ -38,7 +40,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={lang}
       dir={dir}
-      className={`${body.variable} ${display.variable} ${mono.variable} dark h-full antialiased`}
+      className={`${body.variable} ${display.variable} ${mono.variable} ${ruqaa.variable} dark h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <DirectionProvider direction={dir}>
