@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/brand/logo-sheet.png" alt="Sahla logo: a gold spiral on a deep plum tile, with the wordmark سهلة / SAHLA" width="720">
+<img src="docs/brand/logo.png" alt="Sahla logo: a gold spiral on a deep plum tile, with the Ruqaa wordmark سَهْلَة and SAHLA" width="720">
 
 # سهلة · Sahla
 
